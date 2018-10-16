@@ -65,8 +65,11 @@ include::guide-jpa[]
 :leveloffset: 3
 
 include::guide-jpa-query[]
+
 include::guide-repository[]
+
 include::guide-dao[]
+
 include::guide-jpa-performance[]
 
 :leveloffset: 2
