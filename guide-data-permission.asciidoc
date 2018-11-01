@@ -12,8 +12,8 @@ For all your business objects (entities) that have to be secured regarding to da
 public interface SecurityDataPermissionCountry {
   
   /**
-   * @return the 2-letter ISO code of the country this object is associated with. Users need a data-permission 
-   *         for this country in order to read and write this object.
+   * @return the 2-letter ISO code of the country this object is associated with. Users need 
+   *         a data-permission for this country in order to read and write this object.
    */
   String getCountry();
 }
