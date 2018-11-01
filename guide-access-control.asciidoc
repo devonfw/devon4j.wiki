@@ -336,5 +336,4 @@ Custom authorization managers could be registered using the access-decision-mana
 //////////////////////////////////////////
 
 ==== Check Data-based Permissions
-Currently, we have no best practices and reference implementations to apply permission based access on an application's data.
-Nevertheless, this is a very important topic due to the high standards of data privacy & protection especially in germany. We will further investigate this topic and we will adress it in one of the next releases. For further tracking have a look at https://github.com/oasp/oasp4j/issues/125[issue #125].
+See link:guide-data-permission[data permissions]
