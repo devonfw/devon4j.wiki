@@ -105,6 +105,10 @@ include::guide-access-control[]
 
 <<<<
 
+include::guide-data-permission[]
+
+<<<<
+
 include::guide-validation[]
 
 <<<<
