@@ -9,7 +9,7 @@ Establishing expectations Developers shouldn’t expect to sprinkle magic pixie 
 ____
 So in case you do not understand what is going on under the hood of JPA, you will easily run into performance issues due to lazy loading and other effects.
 
-== N+1 Problem
+== N plus 1 Problem
 The most prominent phenomena is call the _N+1 Problem_. 
 We use entities from our https://github.com/oasp/my-thai-star[MTS] demo app as an example to explain the problem.
 There is a https://github.com/oasp/my-thai-star/blob/develop/java/mtsj/core/src/main/java/io/oasp/application/mtsj/dishmanagement/dataaccess/api/DishEntity.java[DishEntity] that has a `@ManyToMany` relation to
