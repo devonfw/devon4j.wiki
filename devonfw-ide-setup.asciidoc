@@ -28,8 +28,7 @@ set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\settings
 [source,bash]
 -----
 cd workspaces/main
-git clone --recursive https://github.com/oasp/oasp4j.git
-git clone https://github.com/oasp/oasp4js.git
+git clone --recursive https://github.com/oasp/my-thai-star.git
 -----
 +
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/console.bat.jpg[console]
@@ -48,51 +47,8 @@ Do another check whether there are files in folder +$projectLoc\workspaces\main\
 . Run the script +$projectLoc\eclipse-main.bat+ to start the Eclipse IDE.
 . *In Eclipse* select +File > Import > Maven > and Import existing Maven Project+ and then choose the cloned projects from your workspace. Root Directory: $projectLoc\workspaces\main. You can also click the Browse button and select the folder structure. (If there is a exception: Auto share git projects (Waiting) - choose Run in Background)
 
-. *Execute* the application by starting the ´io.oasp.gastronomy.restaurant.SpringBootApp´. Select the class and click the right mouse button. In the context menu select the entry 'Run as => Java Application' (or 'Debug as ...'). The application starts up and creates log entries in the Eclipse Console Tab.
+. *Execute* the application by starting the ´SpringBootApp´. Select the class and click the right mouse button. In the context menu select the entry `Run as => Java Application` (or `Debug as ...`). The application starts up and creates log entries in the Eclipse Console Tab.
 +
 image::images/eclipse-run-as.png[width="813", high="390", align="center"]
 +
-//Update URL to /mythaistar
-Once started, the OASP server applications runs on http://localhost:8081 with /oasp4j-sample-server/ as _context-root_. Access Server on base url: http://localhost:8081/oasp4j-sample-server[http://localhost:8081/oasp4j-sample-server], login with waiter/waiter and have a look at the services list provided.
-
-. If you want to properly test the example application you might want to build the OASP4js-client as follows: 
-.. Run +console.bat+ 
-.. Ensure you have a +git+ client on your path:
-+
-[source,cmd]
------
-git --help
------
-+
-If you get an error instead of the git help output, please redo step 1.
-.. Now call the following commands:
-+
-[source,cmd]
------
-cd workspaces/main/oasp4js/
-npm install -g gulp
-npm install -g bower
-npm install
-cd java
-mvn install
------
-If [INFO] BUILD SUCCESS -> next step
-+
-.. You can then extract the client from +oasp4js/java/target/oasp4js-sample-*-web.zip+ into +oasp4j/oasp4j-samples/oaps4j-sample-server/src/main/webapp/jsclient+. You may have to create the folder `jsclient` by yourself. Restart your tomcat and open http://localhost:8081/oasp4j-sample-server/ or for simpler development run both tomcat and a grunt-server as overlay via:
-//Update Images with the new ones from the project
-+
-[source,cmd]
------
-cd workspaces/main/oasp4js
-gulp serve
------
-+
-A new tab in your webbrowser should open and you can try to sign in:
-+
-image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/sign%20in1.jpg[sign in1]
-+
-Test - User Name: waiter, Password: waiter. (Exception: If "Authentication failed. Please try again!" -> try to restart Tomcat in Eclipse or try to click the right button on Tomcat -> Clean... or Clean Tomcat Work Directory)
-+
-You should end up at this page:
-+
-image::https://github.com/schowalter0112/Prints-OASP4j-Tutorial/blob/master/Git%20hub%20client/Sign%20in.jpg?raw=true[Output][sign in ]
+Once started, the sample application runs on http://localhost:8081/mythaistar[], login with waiter/waiter and have a look at the services list provided.
