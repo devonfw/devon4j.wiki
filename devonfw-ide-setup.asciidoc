@@ -30,9 +30,6 @@ set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\settings
 cd workspaces/main
 git clone --recursive https://github.com/oasp/my-thai-star.git
 -----
-+
-image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/console.bat.jpg[console]
-+
 . Run the script +$projectLoc\update-all-workspaces.bat+.
 +
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/update.jpg[update]
