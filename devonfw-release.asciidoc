@@ -51,7 +51,7 @@ https://issues.sonatype.org/secure/Signup!default.jspa
 * You need manager access to deploy artifacts to OSSRH. For same contact OASP administrators for OSSRH.
 * Create a new batch file at the root of devonfw distribution with name "variables-customized.bat". Add content below to the file and save. This will override default credentials for OSSRH. 
 ```
-[source,bash]
+```xml
 @echo off
 rem *******************************************************************************
 rem Customized OSSRH User credentials.
