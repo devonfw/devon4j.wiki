@@ -2,20 +2,21 @@
 toc::[]
 
 = Data Access Object
-_Data Acccess Objects_ (DAOs) are part of the persistence layer. They are responsible for a specific xref:entity[entity] and should be named `<Entity>Dao[Impl]`. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as link:guide-jpa-query[query] or locking methods.
+
+The _Data Acccess Objects_ (DAOs) are part of the persistence layer. They are responsible for a specific xref:entity[entity] and should be named `<Entity>Dao[Impl]`. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as link:guide-jpa-query[query] or locking methods.
 
 == DAO Interface
-For each DAO there is an interface named `<Entity>Dao` that defines the API. For CRUD support and common naming we derive it from the `ApplicationDao` class that comes with the devon application template:
+For each DAO there is an interface named `«Entity»Dao` that defines the API. For CRUD support and common naming we derive it from the `ApplicationDao` interface that comes with the devon application template:
 [source,java]
 ----
 public interface MyEntityDao extends ApplicationDao<MyEntity> { 
   List<MyEntity> findByCriteria(MyEntitySearchCriteria criteria);
 }
 ----
-All CRUD operations are only inherited from `ApplicationDao` so you only have to declare the additional methods.
+All CRUD operations are inherited from `ApplicationDao` so you only have to declare the additional methods.
 
 == DAO Implementation
-Implementing a DAO is quite simple. We create a class named `<Entity>DaoImpl` that extends `ApplicationDaoImpl` and implements your `<Entity>Dao` interface:
+Implementing a DAO is quite simple. We create a class named `«Entity»DaoImpl` that extends `ApplicationDaoImpl` and implements your `<Entity>Dao` interface:
 [source,java]
 ----
 public class MyEntityDaoImpl extends ApplicationDaoImpl<MyEntity> implements MyEntityDao { 
