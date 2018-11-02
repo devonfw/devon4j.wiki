@@ -16,12 +16,15 @@ image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/m
 * If you are a member of Capgemini: download https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.oasp4j_ide[oasp-ide package] or the higher integrated https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.devon_distribution[devon distribution] (for devon please find the setup guide within the devon-dist).
 * If you are not member of Capgemini: We cannot distribute the package. Please consult https://github.com/oasp/oasp4j-ide/wiki[oasp4j-ide] to setup and configure the IDE manually. If you need help, please get in touch.
 . Choose a project location for your project (e.g. +C:\projects\oasp+, referred to with +$projectLoc+ in this setup guides following steps). Avoid long paths and white spaces to prevent trouble. Extract the downloaded ZIP files via +Extract Here+ (e.g. using http://www.7-zip.org/[7-Zip]). Do not use the Windows native ZIP tool to extract as this is not working properly on long paths and filenames.
-. Create a file named +$projectLoc\variables-customized.bat+ in your project location with the following contents: 
+. Run the script +$projectLoc\update-all-workspaces.bat+.
 +
-[source,bash]
------
-set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\settings
------
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/update.jpg[update]
++
+Hint: You can use update-all-workspaces.bat whenever you created a new folder in `workspaces` to separate different workspaces. This update will create new Eclipse start batches allowing to run a number of Eclipse instances using different workspaces in parallel.  
++
+You should end up having a structure like this in +$projectLoc+
++
+image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/folder%20structure.jpg[folder structure]
 +
 . Open +console.bat+ and check out the git repositories you need to work on into +$projectLoc\workspaces\main+. with the following commands:
 +
@@ -30,19 +33,10 @@ set SETTINGS_REL_PATH=oasp4j\oasp4j-ide\oasp4j-ide-settings\src\main\settings
 cd workspaces/main
 git clone --recursive https://github.com/oasp/my-thai-star.git
 -----
-. Run the script +$projectLoc\update-all-workspaces.bat+.
 +
-image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/update.jpg[update]
-+
-Hint: You can use update-all-workspaces.bat whenever you created a new project folder in your workspaces folder to separate different project-workspaces. This update will create new Eclipse start batches allowing to run a number of Eclipse instances using different workspaces in parallel.  
-+
-You should end up having a structure like this in +$projectLoc+
-+
-image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/folder%20structure.jpg[folder structure]
-+
-Do another check whether there are files in folder +$projectLoc\workspaces\main\oasp4j\oasp4j-ide+!
+Do another check whether there are files in folder +$projectLoc\workspaces\main\my-thai-star\+!
 . Run the script +$projectLoc\eclipse-main.bat+ to start the Eclipse IDE.
-. *In Eclipse* select +File > Import > Maven > and Import existing Maven Project+ and then choose the cloned projects from your workspace. Root Directory: $projectLoc\workspaces\main. You can also click the Browse button and select the folder structure. (If there is a exception: Auto share git projects (Waiting) - choose Run in Background)
+. *In Eclipse* select +File > Import > Maven > and Import existing Maven Project+ and then choose the cloned projects from your workspace. Root Directory: $projectLoc\workspaces\main\my-thai-star\java\MTSJ. You can also click the Browse button and select the folder structure. (If there is a exception: Auto share git projects (Waiting) - choose Run in Background)
 
 . *Execute* the application by starting the ´SpringBootApp´. Select the class and click the right mouse button. In the context menu select the entry `Run as => Java Application` (or `Debug as ...`). The application starts up and creates log entries in the Eclipse Console Tab.
 +
