@@ -10,7 +10,7 @@ We are using a pre-configured IDE oasp4j-ide for development. To get started fol
 Important: install with option +Use Git from the Windows Command Prompts+ but without Windows Explorer integration.
 +
 image::https://raw.githubusercontent.com/schowalter0112/Prints-OASP4j-Tutorial/master/Git%20hub%20client/Use%20Git%20from%20the%20Windows%20Command%20Prompts.jpg[command]
-* Download TortoiseGit from https://code.google.com/p/tortoisegit/
+* Download TortoiseGit from https://tortoisegit.org/
 +
 . Download the IDE
 * If you are a member of Capgemini: download https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.oasp4j_ide[oasp-ide package] or the higher integrated https://coconet.capgemini.com/sf/go/projects.apps2_devon/frs.devon_distribution[devon distribution] (for devon please find the setup guide within the devon-dist).
