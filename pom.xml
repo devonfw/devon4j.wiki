@@ -3,21 +3,20 @@
 
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>io.oasp</groupId>
-    <artifactId>oasp-docgen</artifactId>
+    <groupId>com.devonfw.tools</groupId>
+    <artifactId>devon-docgen</artifactId>
     <version>1.0.0</version>
   </parent>
-  <groupId>com.devonfw.ide.dev</groupId>
-  <artifactId>devon-ide-wiki</artifactId>
-  <version>dev-SNAPSHOT</version>
-  <packaging>jar</packaging>
-  <name>Devon IDE Wiki</name>
+  <groupId>com.devonfw.java</groupId>
+  <artifactId>devon4j-doc</artifactId>
+  <version>3.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>The devon4j documentation that gives detailed guidance for the Java stack of devonfw.</name>
 
   <properties>
-    <oasp.wiki.page>devon4j</oasp.wiki.page>
-    <!--<oasp.asciidoc.pdf.stylesdir>./theme</oasp.asciidoc.pdf.stylesdir>-->
+    <docgen.wiki.page>devon4j-doc</docgen.wiki.page>
   </properties>
 
-  <!-- run "mvn site" and get the PDF result in target/generated-docs/*.pdf -->
+  <!-- run "mvn package" and get the PDF result in target/generated-docs/*.pdf -->
   
 </project>

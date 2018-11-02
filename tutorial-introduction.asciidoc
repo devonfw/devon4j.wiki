@@ -2,7 +2,7 @@
 
 This is an step by step tutorial for starting an devonfw server application from setting up the environment to packaging for production.
 
-The tutorial starts by setting up the programmer environment with the aid of the OASP-IDE project and verifies everything is correct by running the sample restaurant application of the devonfw project.
+The tutorial starts by setting up the programmer environment with the aid of the devon-ide project and verifies everything is correct by running the my-thai-start restaurant sample application of the devonfw project.
 
 Afterwards a new blank application is created by using the provided archetypes and all generated files are reviewed to explain what devonfw is providing.
 

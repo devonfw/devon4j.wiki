@@ -276,9 +276,6 @@ public class OrderEntity extends ApplicationPersistenceEntity implements Order {
 
 ----
 
-=== Optimistic locking
-
-
 === Validation
 
 You can read more about OASP validation in https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-validation[OASP validation]

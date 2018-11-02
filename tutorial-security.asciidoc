@@ -36,12 +36,8 @@ This is an example of how to annotate the methods with RolesAllowed:
 
 public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
 
-  /** Logger instance. */
   private static final Logger LOG = LoggerFactory.getLogger(UcFindTableImpl.class);
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
   @RolesAllowed(PermissionConstants.FIND_TABLE)
   public TableEto findTable(Long id) {
@@ -52,18 +48,12 @@ public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
 
 public class UcManageTableImpl extends AbstractTableUc implements UcManageTable {
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
   @RolesAllowed(PermissionConstants.DELETE_TABLE)
   public void deleteTable(Long tableId) {
     ...
   }
 
-  /**
-   * {@inheritDoc}
-   */
   @Override
   @RolesAllowed(PermissionConstants.SAVE_TABLE)
   public TableEto saveTable(@Valid TableEto table) {
