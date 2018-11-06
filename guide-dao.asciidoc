@@ -3,7 +3,10 @@ toc::[]
 
 = Data Access Object
 
-The _Data Acccess Objects_ (DAOs) are part of the persistence layer. They are responsible for a specific xref:entity[entity] and should be named `<Entity>Dao[Impl]`. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as link:guide-jpa-query[query] or locking methods.
+The _Data Acccess Objects_ (DAOs) are part of the persistence layer.
+They are responsible for a specific xref:entity[entity] and should be named `«Entity»Dao` and `«Entity»DaoImpl`.
+The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity.
+Additionally a DAO may offer advanced operations such as link:guide-jpa-query[query] or locking methods.
 
 == DAO Interface
 For each DAO there is an interface named `«Entity»Dao` that defines the API. For CRUD support and common naming we derive it from the `ApplicationDao` interface that comes with the devon application template:
@@ -16,7 +19,7 @@ public interface MyEntityDao extends ApplicationDao<MyEntity> {
 All CRUD operations are inherited from `ApplicationDao` so you only have to declare the additional methods.
 
 == DAO Implementation
-Implementing a DAO is quite simple. We create a class named `«Entity»DaoImpl` that extends `ApplicationDaoImpl` and implements your `<Entity>Dao` interface:
+Implementing a DAO is quite simple. We create a class named `«Entity»DaoImpl` that extends `ApplicationDaoImpl` and implements your `«Entity»Dao` interface:
 [source,java]
 ----
 public class MyEntityDaoImpl extends ApplicationDaoImpl<MyEntity> implements MyEntityDao { 
@@ -29,7 +32,7 @@ public class MyEntityDaoImpl extends ApplicationDaoImpl<MyEntity> implements MyE
 }
 ----
 
-Again you only need to implement the additional non-CRUD methods that you have declared in your `<Entity>Dao` interface.
+Again you only need to implement the additional non-CRUD methods that you have declared in your `«Entity»Dao` interface.
 In the DAO implementation you can use the method `getEntityManager()` to access the `EntityManager` from the JPA. You will need the `EntityManager` to create and execute link:guide-jpa-query[queries].
 
 === Static queries for DAO Implementation

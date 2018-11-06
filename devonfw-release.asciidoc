@@ -25,8 +25,8 @@ git checkout -b develop-«x.y» origin/develop-«x.y»
 [source,bash]
 git pull
 +
-* Ensure that the result is what you want to release (+mvn clean install+).
-* Bump the release version by removing the +-SNAPSHOT+ from +devon4j.version+ property in top-level +pom.xml+.
+* Ensure that the result is what you want to release (`mvn clean install`).
+* Bump the release version by removing the `-SNAPSHOT` from `devon4j.version` property in top-level +pom.xml+.
 * Create an annotated tag for your release:
 +
 [source,bash]
@@ -39,6 +39,7 @@ git tag -a release/2.5.0 -m "#618: tagged 2.5.0"
 + 
 where #618 is the issue number created for release itself under release milestone.
 You can confirm if the tag is created by listing out the tags with the following command
++
 ```
 git tag
 ```
@@ -48,33 +49,36 @@ For publishing artifacts to OSSRH, we need an OSSRH account with necessary right
 
 * If you do not already have an account on OSSRH, create an account on the link below
 https://issues.sonatype.org/secure/Signup!default.jspa
-* You need manager access to deploy artifacts to OSSRH. For same contact OASP administrators for OSSRH.
-* Create a new batch file at the root of devonfw distribution with name "variables-customized.bat". Add content below to the file and save. This will override default credentials for OSSRH. 
-
-```xml
-@echo off
-rem *******************************************************************************
-rem Customized OSSRH User credentials.
-rem *******************************************************************************
-set OSSRH_USER=<ossrh_username>
-set OSSRH_PASSWD=<ossrh_password>
-```
-Here ossrh_username & ossrh_password are the credentials used to login into OSSRH and should have rights to publish artifacts to OSSRH OASP repository.
-
-* Open file <devon_distribution_root> > conf > .m2 > setting.xml and add a new server with following details
+* You need manager access to deploy artifacts to OSSRH. For same contact devonfw administrators for OSSRH.
+* Open file `conf/.m2/setting.xml` in your devon distribution (devon-ide) and add a new server with following details
++
 ```xml
 <server>
    <id>ossrh</id>
-   <username>${OSSRH_USER}</username>
-   <password>${OSSRH_PASSWD}</password>
+   <username>«ossrh_username»</username>
+   <password>«ossrh_password»</password>
 </server>
 ```
-Here OSSRH_USER & OSSRH_PASSWD are OSSRH credentials configured above in file "variables-customized.bat". Id "ossrh" here points to the OSSRH repository for snaphost and release declared in DEVON4J/pom.xml under "<distributionManagement>" section as shown below. "ossrh" is the default Id but please check and ascertain the Ids match.
-
-image::images/release/oasp4j_dist_mgmt.png[,width="650", link="images/release/oasp4j_dist_mgmt.png"]
+Here `«ossrh_username»` and `«ossrh_password»` are the account details used to login into OSSRH and should have rights to publish artifacts to OSSRH for `groupId` name `com.devonfw` (and its children).
+Please use http://maven.apache.org/guides/mini/guide-encryption.html[password encryption] and prevent
+storing passwords in plain text.
+The id `ossrh` points to the OSSRH repository for snaphost and release declared in the  `<distributionManagement>` section of the `devon4j/pom.xml`.
+* Optionally you may want to explicitly define PGP key via the associated email-address:
++
+```xml
+<profile>
+  <id>devon.ossrh</id>
+  <activation>
+    <activeByDefault>true</activeByDefault>
+  </activation>
+  <properties>
+    <gpg.keyname>your.email@address.com</gpg.keyname>
+  </properties>
+</profile>
+```
 
 === Configure PGP
-Artifacts should be PGP signed before they can be deployed to OSSRH. Artifacts can be signed either by using command line tool GnuPG or GUI based tool Gpg4win Kleopetra(preferred). Follow the steps below to sign artifacts using either of the two tools.
+Artifacts should be PGP signed before they can be deployed to OSSRH. Artifacts can be signed either by using command line tool GnuPG or GUI based tool Gpg4win Kleopetra (preferred). Follow the steps below to sign artifacts using either of the two tools.
 
 * Download tools
 GnuPg - https://www.gnupg.org/download/
@@ -106,7 +110,7 @@ Using Kleopetra, click on the certificate entry you want to publish to OpenPGP c
 image::images/release/pgp_key_publish.png[,width="450", link="images/release/pgp_key_publish.png"]
 
 === Deploy to OSSRH
-* Go to the root of DEVON4J project and run following command. Make sure there are no spaces between comma separated profiles.
+* Go to the root of devon4j project and run following command. Make sure there are no spaces between comma separated profiles.
 +
 [source,bash]
 mvn clean deploy -P deploy
@@ -122,7 +126,7 @@ If you face the error below, contact one of the people who have access to the re
 ====
 image::images/release/ossrh_publish_error_forbidden.png[,width="950", link="images/release/ossrh_publish_error_forbidden.png"]
 * Open https://oss.sonatype.org/[OSSRH], login and open staging repositories.
-* Find your deployment repository as +iooasp-NNNN+ and check its +Content+.
+* Find your deployment repository as +comdevonfw-NNNN+ and check its +Content+.
 * Then click on +Close+ to close the repository and wait a minute.
 * Refresh the repository and copy the URL.
 * Create a vote for the release and paste the URL of the staging repository.
@@ -153,20 +157,19 @@ git push
 
 == Releasing the documentation
 
-* Initially and only once you have to create a local checkout of the github pages and of the wiki repository connected to the oasp-forge wiki:
+* Initially and only once you have to create a local checkout of the github pages and of the wiki repository connected to the https://github.com/devonfw-wiki/devon4j/wiki/[community wiki]:
 +
 [source,bash]
-git clone https://github.com/oasp/oasp.github.io.git
-git clone https://github.com/oasp/oasp4j.wiki.git
-cd oasp4j.wiki
-git remote add forge https://github.com/oasp-forge/oasp4j-wiki.wiki.git
+git clone https://github.com/devonfw/devonfw.github.io.git
+git clone https://github.com/devonfw/devon4j.wiki.git
+cd devon4j.wiki
+git remote add source https://github.com/devonfw-wiki/devon4j.wiki.git
 +
-* Ensure that in the forge wiki the version is correct on the link:DEVON4J[] page.
-* Pull from +origin+ as well as from +forge+:
+* Pull from `origin` as well as from `source`:
 +
 [source,bash]
 git pull origin
-git pull forge
+git pull source
 +
 * Carefully review all changes that have been done on the forge wiki. Potentially reject changes if necessary.
 * When you are complete push your changes:
@@ -174,10 +177,14 @@ git pull forge
 [source,bash]
 git push origin
 +
-* In case you have rejected changes or merged content, you also need to integrate these changes back into the forge wiki.
-* Build the documentation PDF as described by https://github.com/oasp/oasp-docgen/wiki#usage[docgen] or fetch it from the automtic jenkins build job (report and pdf located at http://oasp-ci.cloudapp.net/jenkins/job/oasp4j-wiki/ ) which runs after every change of wiki.
-* Create a new folder for your version in your checkout of https://github.com/oasp/oasp.github.io/tree/master/oasp4j[oasp.github.io/oasp4j] (as +«x.y.z»+).
-* Copy the just generated +DEVON4J.pdf+ into the new release version folder.
+* In case you have rejected changes or merged content, you also need to integrate these changes back into the community wiki.
+* Build the documentation PDF from the cloned wiki repository via
++
+[source,bash]
+mvn clean deploy -P oss
++
+* Create a new folder for your version in your checkout of https://github.com/devonfw/devonfw.github.io/tree/master/devon4j[devonfw.github.io/devon4j] (as +«x.y.z»+).
+* Copy the just generated +devon4j-doc.pdf+ into the new release version folder.
 * Copy the +index.html+ from the previous release to the new release version folder.
 * Edit the new copy of +index.html+ and replace all occurrences of the version to the new release as well as the release date.
 * Generate the maven site from the +devon4j+ release checkout (see xref:releasing-the-core[code release]):
@@ -186,8 +193,8 @@ git push origin
 mvn site
 mvn site:deploy
 +
-* Review that the maven site is intact and copy it to the new release version folder (from +oasp4j/target/oasp4j/maven+ to +oasp.github.io/oasp4j/«x.y.z»/maven+).
-* Update the link in the oasp4j/index.html to the latest stable documentation.
+* Review that the maven site is intact and copy it to the new release version folder (from `devon4j/target/devon4j/maven` to `devonfw.github.io/devon4j/«x.y.z»/maven`).
+* Update the link in the `devon4j/index.html` to the latest stable documentation.
 * Add, commit and push the new release version folder.
 +
 [source,bash]

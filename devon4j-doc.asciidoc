@@ -1,10 +1,16 @@
-= Devon for Java 3.0.0
+= Devon for Java ${project.version}
 The devonfw community
-v3.0.0
-
+${project.version}, ${buildtime}: Subtitle {doctitle}
+:description: comprehensive documentation for the Java stack of devonfw.
+:sectnums:
+:toc:
+:toc-title: Table of Contents
+ifdef::backend-pdf[]
+:title-logo-image: image:./images/devonfw.png[pdfwidth=5in,align=center]
+endif::[]
 :imagesdir: ./
-:footnote: test footnote from asciidoc
-:productname: test productname from asciidoc
+:footnote: test footnote
+:productname: test productname
 
 [preface]
 == Introduction
