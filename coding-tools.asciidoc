@@ -9,7 +9,7 @@ toc::[]
 |*Topic*|*Detail*|*Suggested Tool*
 |build-management|*|http://maven.apache.org/[maven]
 |IDE|IDE|https://www.eclipse.org/[Eclipse]
-|IDE|setup & update|https://github.com/oasp/oasp4j-ide[oasp4j-ide]
+|IDE|setup & update|https://github.com/devonfw/devon-ide[devonfw-ide]
 |Testing|Unit-Testing|http://junit.org/[JUnit]
 |Testing|Mocking|https://code.google.com/p/mockito/[Mockito] & http://wiremock.org/getting-started.html[WireMock]
 |Testing|Integration-Testing|http://docs.spring.io/spring-framework/docs/3.2.x/spring-framework-reference/html/testing.html[spring-test] (http://arquillian.org/[arquillian] for JEE)
