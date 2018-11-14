@@ -227,7 +227,7 @@ public Blob getData() {
 
 ## Run the sample application with the Angular JS Client 
 
-•	Follow the steps mentioned https://github.com/oasp/oasp4js/wiki/tutorial-jspacking-angular-client[here]
+•	Follow the steps mentioned https://github.com/devonfw/devon/wiki/Client-GUI-Angular-run-oasp4js[here]
 
 ## Run the sample application with the Sencha Client 
 
