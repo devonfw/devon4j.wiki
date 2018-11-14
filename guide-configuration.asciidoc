@@ -127,7 +127,7 @@ These properties are explained in the corresponding configuration sections of th
 * link:guide-logging#configuration[logging guide]
 
 For a general understanding how spring-boot is loading and boostrapping your `application.properties` see https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-external-config.html[spring-boot external configuration].
-The following properties files are used in every OASP application:
+The following properties files are used in every devonfw application:
 
 * `src/main/resources/application.properties` providing a default configuration - bundled and deployed with the application package. It further acts as a template to derive a tailored minimal environment-specific configuration.
 * `src/main/resources/config/application.properties` providing additional properties only used at development time (for all local deployment scenarios). This property file is excluded from all packaging.
