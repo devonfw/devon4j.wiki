@@ -18,7 +18,7 @@ In our example application we find the different classes in this packages:
 
 * Services: +io.oasp.application.mtsj.ordermanagement.service[.<detail>]+
 
-For more information you can consult https://github.com/oasp/oasp4j/wiki/coding-conventions#packages[packaging OASP documentation]
+For more information you can consult https://github.com/devonfw/devon4j/wiki/coding-conventions#packages[packaging devonfw documentation]
 
 == Persitence provider configuration
 == Create the JPA entity
