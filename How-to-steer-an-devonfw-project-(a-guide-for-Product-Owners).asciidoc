@@ -65,7 +65,7 @@ The central foundation or building stone of Github is the “Issue”. These are
 
 See: https://guides.github.com/features/issues/[https://guides.github.com/features/issues/]
 
-and: https://github.com/oasp/oasp4j/wiki/devonfw-issue-work[https://github.com/oasp/oasp4j/wiki/devonfw-issue-work]
+and: link:devonfw-issue-work[https://github.com/devonfw/devon4j/wiki/devonfw-issue-work]
 
 Note that the issues and especially the comments should not be used for generic communication. Diverting from the main thread is a common anti-pattern which should be guarded against.
 
