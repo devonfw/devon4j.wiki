@@ -3,7 +3,7 @@ toc::[]
 
 = Code contribution
 
-We are looking forward to your contribution to DEVON4J. This page describes the few conventions to follow. Please note that this is an open and international project and all content has to be in (American) English language.
+We are looking forward to your contribution to devon4j. This page describes the few conventions to follow. Please note that this is an open and international project and all content has to be in (American) English language.
 
 For contributions to the code please consider:
 
@@ -29,7 +29,7 @@ So as an example:
 [source]
 devonfw/devon4j#1: added REST service for tablemanagement
 * If you completed your feature (bugfix, improvement, etc.) use a https://help.github.com/articles/using-pull-requests/[pull request] to give it back to the community.
-* Your pull request will automatically be checked if it builds correctly (no compile or test errors), can be merged without conflicts, and https://github.com/oasp-forge/devon-guide/wiki/cookbook-cla[CLA] has been signed. Please ensure to do the required tasks and reworks unless all checks are satisfied.
+* Your pull request will automatically be checked if it builds correctly (no compile or test errors), can be merged without conflicts, and https://github.com/devonfw-forge/devon-guide/wiki/cookbook-cla[CLA] has been signed. Please ensure to do the required tasks and reworks unless all checks are satisfied.
 * From here a reviewer should take over and give feedback. In the best case, your contribution gets merged and everything is completed.
 * In case you should not get feedback for weeks, do not hesitate to ask the community.
 * If one (typically the reviewer) has to change the base branch (because the wrong develop branch was used, see above) onto which the changes will be merged, one can do the same by following the instructions at https://github.com/blog/2224-change-the-base-branch-of-a-pull-request/[here].
