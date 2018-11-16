@@ -5,7 +5,7 @@ toc::[]
 
 In this tutorial we are going to create an entity for the application and provide services for Create, Read, Update and Delete instances of that entity.
 
-It is important to mention OASP packaging convention. OASP use a strict packaging convention to map technical layers and business components to the code. OASP use the following Java-Package schema:
+It is important to mention devonfw packaging convention. devonfw uses a strict packaging convention to map technical layers and business components to the code. devonfw uses the following Java-Package schema:
 
 [source]
 <basepackage>.<component>.<layer>.<scope>[.<detail>]*
@@ -278,7 +278,7 @@ public class OrderEntity extends ApplicationPersistenceEntity implements Order {
 
 === Validation
 
-You can read more about OASP validation in https://github.com/oasp-forge/oasp4j-wiki/wiki/guide-validation[OASP validation]
+You can read more about devonfw validation in link:guide-validation[devonfw validation]
 
 For example, we are going to add a validation in TableEntity to validate number property to allow only values greater than 0.
 
@@ -459,7 +459,7 @@ As you can see ApplicationMasterDataDaoImpl already implements the CRUD operatio
 
 === Defining querys
 
-OASP advises to specify all queries in one mapping file called NamedQueries.xml. So we are going to create a query to get free tables that we have used in TableDaoImpl.
+devonfw advises to specify all queries in one mapping file called NamedQueries.xml. So we are going to create a query to get free tables that we have used in TableDaoImpl.
 
 .src/main/resources/config/app/dataaccess/NamedQueries.xml
 [source,xml]
@@ -506,7 +506,7 @@ The logic layer is for internal use of an application. In order to access the fu
 
 This layer should be in charge of converting between Java objects to its serialized form and back. It also provide the means to publish to an endpoint and securize the access to certain users. Last but not less important it is responsible to wrap any error coming from the logic layer to a format that would be understood by the client of the service. 
 
-In OASP, we propose to divide the CRUD logic into different files to sepparate responsability:
+In devonfw, we propose to divide the CRUD logic into different files to sepparate responsability:
 
 * An interface and an implementing class for CRUD read only methods, UCFind[XXX]. E.g. UCFindTable.
 
@@ -770,7 +770,7 @@ public abstract class AbstractTableUc extends AbstractUc {
 
 ----
 
-Finally, we are going to create an interface and the implementating class that joins both UC classes. OASP naming convention for this classes are: [XXX]management and [XXX]managementImpl.
+Finally, we are going to create an interface and the implementating class that joins both UC classes. devonfw naming convention for this classes are: [XXX]management and [XXX]managementImpl.
 
 .Tablemanagement.java
 
@@ -909,7 +909,7 @@ This code shows that is merely a delegation for the injected UC and can be autom
 
 == Securing the application
 
-OASP focus on role-based authorization to cope with authorization for executing use case of an application. OASP use the JSR250 annotations, mainly @RolesAllowed, as you have seen, for authorizing method calls against the permissions defined in the annotation body.
+devonfw focus on role-based authorization to cope with authorization for executing use case of an application. devonfw use the JSR250 annotations, mainly @RolesAllowed, as you have seen, for authorizing method calls against the permissions defined in the annotation body.
 So, finally, we have to create a class to declare the RollesAllowed annotation value as constants:
 
 [source,java]
@@ -940,7 +940,7 @@ public abstract class PermissionConstants {
 
 Web applications need to get data from the server, so we have to expose the methods defined in the logic layer to this applications. We need a class that exposes methods as URLs to allow to the applications get the data. By convention, we call this class `[XXX]managementRestServiceImpl` where `[XXX]` will be the name of the entity.
 
-This is an example of a REST API for our `Table` use case using JAX-RS. OASP recommends to use CXF as the implementation for JAX-RS but other libraries following the standard will perform equally.
+This is an example of a REST API for our `Table` use case using JAX-RS. devonfw recommends to use CXF as the implementation for JAX-RS but other libraries following the standard will perform equally.
 
 Also note that the implementation does not follow the canonical +RESTFUL+ approach as Devon proposes a more pragmatic way to use REST. Please refer to the Platform Guide link:guide-service-layer[service layer] chapter for more information on the subject.
 
@@ -1110,7 +1110,7 @@ http://server:port/application-name/tablemanagement/v1/table/
 
 ==== DTO conversion
 
-In the logic API, the methods of the classes should return Data Transfer Object (DTO) instead of entities. So, in OASP we have a mechanism to convert the entities into DTOs.
+In the logic API, the methods of the classes should return Data Transfer Object (DTO) instead of entities. So, in devonfw we have a mechanism to convert the entities into DTOs.
 
 This is an example of how to convert a entity into a DTO:
 
