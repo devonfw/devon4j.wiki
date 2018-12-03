@@ -68,20 +68,17 @@ We have defined the value of the annotation RolesAllowed as constants, so we nee
 [source,java]
 ----
 /**
- * Contains constants for the keys of all
- * {@link com.devonfw.module.security.common.api.accesscontrol.AccessControlPermission}s.
- *
+ * Contains constants for the keys of all {@link AccessControlPermission}s.
  */
 public abstract class PermissionConstants {
 
-  /** {@link com.devonfw.module.security.common.api.accesscontrol.AccessControlPermission} to retrieve table. */
+  /** {@link AccessControlPermission} to retrieve table. */
   public static final String FIND_TABLE = "FindTable";
 
-  /** {@link com.devonfw.module.security.common.api.accesscontrol.AccessControlPermission} to save table. */
+  /** {@link AccessControlPermission} to save table. */
   public static final String SAVE_TABLE = "SaveTable";
 
-  /** {@link com.devonfw.module.security.common.api.accesscontrol.AccessControlPermission} to remove table. */
+  /** {@link AccessControlPermission} to remove table. */
   public static final String DELETE_TABLE = "DeleteTable";
 }
-
 ----
