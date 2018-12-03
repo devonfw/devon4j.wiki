@@ -67,8 +67,6 @@ We have defined the value of the annotation RolesAllowed as constants, so we nee
 
 [source,java]
 ----
-package com.devonfw.application.mtsj.general.common.api.constants;
-
 /**
  * Contains constants for the keys of all
  * {@link com.devonfw.module.security.common.api.accesscontrol.AccessControlPermission}s.
