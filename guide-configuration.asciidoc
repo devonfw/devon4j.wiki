@@ -21,13 +21,13 @@ For a complete documentation see the http://docs.spring.io/spring-boot/docs/curr
 
 With spring-boot you provide a simple _main class_ (also called starter class) like this:
 //Using new SpringBootApp now
-//io.oasp.application.mtsj
+com.devonfw.mtsj.application
 [source, java]
 ----
 @SpringBootApplication(exclude = { EndpointAutoConfiguration.class })
-@EntityScan(basePackages = { "io.oasp.application.mtsj" }, basePackageClasses = { AdvancedRevisionEntity.class })
+@EntityScan(basePackages = { "com.devonfw.mtsj.application" }, basePackageClasses = { AdvancedRevisionEntity.class })
 @EnableGlobalMethodSecurity(jsr250Enabled = true)
-@ComponentScan(basePackages = { "io.oasp.application.mtsj.general", "io.oasp.application.mtsj" })
+@ComponentScan(basePackages = { "com.devonfw.mtsj.application.general", "com.devonfw.mtsj.application" })
 public class SpringBootApp {
 
   /**
@@ -91,7 +91,7 @@ public class TestWebSecurityConfig extends BaseWebSecurityConfig {...}
 public class WebSecurityConfig extends BaseWebSecurityConfig {...}
 ----
 
-See https://github.com/oasp/oasp4j/blob/develop/samples/core/src/main/java/io/oasp/gastronomy/restaurant/general/service/impl/config/WebSecurityConfig.java[WebSecurityConfig].
+See https://github.com/devonfw/devonfw.github.io/blob/master/oasp4j/2.2.0/maven/apidocs/io/oasp/gastronomy/restaurant/general/service/impl/config/WebSecurityConfig.html[WebSecurityConfig].
 
 
 === WebSocket configuration
