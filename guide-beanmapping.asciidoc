@@ -26,11 +26,10 @@ To get access to the +BeanMapper+ we use this dependency in our POM:
 [source,xml]
 ----
     <dependency>
-      <groupId>io.oasp.java</groupId>
+      <groupId>com.devonfw.java</groupId>
       <artifactId>devon4j-beanmapping</artifactId>
     </dependency>
 ----
-//io.oasp.application.mtsj.usermanagement.logic.impl
 //Replaced old example with a new one that exists
 == Bean-Mapper Usage
 Then we can get the +BeanMapper+ via link:guide-dependency-injection[dependency-injection] what we typically already provide by an abstract base class (e.g. +AbstractUc+). Now we can solve our problem very easy:
