@@ -54,7 +54,6 @@ As you can see, Table should extend `ApplicationEntity` class. This class provid
 // [source,java]
 // ----
 
-// package io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype;
 
 // /**
 //  * Represents the state table.
@@ -97,7 +96,6 @@ Finally, we should create the entity implementation:
 [source,java]
 ----
 
-package io.oasp.application.mtsj.ordermanagement.dataaccess.api;
 
 import java.util.List;
 
@@ -299,7 +297,6 @@ For each DAO there is an interface named <entity>Dao that defines the API. For C
 [source,java]
 ----
 
-package io.oasp.application.mtsj.ordermanagement.dataaccess.api.dao;
 
 import io.oasp.application.mtsj.general.dataaccess.api.dao.ApplicationDao;
 import io.oasp.application.mtsj.ordermanagement.dataaccess.api.OrderEntity;
@@ -331,8 +328,6 @@ This is the DAO implementation for our table sample:
 
 [source,java]
 ----
-
-package io.oasp.application.mtsj.ordermanagement.dataaccess.impl.dao;
 
 import java.util.List;
 
@@ -481,8 +476,6 @@ To avoid redundant occurrences of the query name we define the constants for eac
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.general.common.api.constants;
-
 /**
  * Constants of the named queries defined in ``NamedQueries.xml``.
  *
@@ -516,8 +509,6 @@ In devonfw, we propose to divide the CRUD logic into different files to sepparat
 
 [source,java]
 ----
-
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase;
 
 import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
 
@@ -559,8 +550,6 @@ public interface UcFindTable {
 
 [source,java]
 ----
-
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl.usecase;
 
 import io.oasp.gastronomy.restaurant.general.common.api.constants.PermissionConstants;
 import io.oasp.gastronomy.restaurant.general.logic.api.UseCase;
@@ -623,8 +612,6 @@ public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase;
-
 import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
 
 import javax.validation.Valid;
@@ -658,8 +645,6 @@ public interface UcManageTable {
 
 [source,java]
 ----
-
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl.usecase;
 
 import io.oasp.gastronomy.restaurant.general.common.api.constants.PermissionConstants;
 import io.oasp.gastronomy.restaurant.general.common.api.exception.IllegalEntityStateException;
