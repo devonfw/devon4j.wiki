@@ -33,7 +33,7 @@ Ensure you have at least the following step-filters configured and active:
 [source]
 ----
 ch.qos.logback.*
-io.oasp.module.security.*
+com.devonfw.module.security.*
 java.lang.reflect.*
 java.security.*
 javax.persistence.*
