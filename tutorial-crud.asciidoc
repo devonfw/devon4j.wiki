@@ -26,7 +26,6 @@ We are going to create a `Order` entity. First, we are going to create the `Orde
 
 [source,java]
 ----
-package io.oasp.application.mtsj.ordermanagement.common.api;
 
 import io.oasp.application.mtsj.general.common.api.ApplicationEntity;
 
@@ -734,7 +733,6 @@ As you can see, implementation classes extend AbstractTableUC class. This class 
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.base.usecase;
 
 import io.oasp.gastronomy.restaurant.general.logic.base.AbstractUc;
 import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.dao.TableDao;
@@ -777,8 +775,6 @@ Finally, we are going to create an interface and the implementating class that j
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api;
-
 import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcFindTable;
 import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcManageTable;
 
@@ -796,8 +792,6 @@ public interface Tablemanagement extends UcFindTable, UcManageTable {
 
 [source,java]
 ----
-
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl;
 
 import io.oasp.gastronomy.restaurant.general.common.base.AbstractBeanMapperSupport;
 import io.oasp.gastronomy.restaurant.general.logic.api.UseCase;
@@ -915,8 +909,6 @@ So, finally, we have to create a class to declare the RollesAllowed annotation v
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.general.common.api.constants;
-
 /**
  * Contains constants for the keys of all
  * {@link io.oasp.module.security.common.api.accesscontrol.AccessControlPermission}s.
@@ -948,7 +940,6 @@ Also note that the implementation does not follow the canonical +RESTFUL+ approa
 .TablemanagementRestServiceImpl.java
 [source,java]
 ----
-package io.oasp.gastronomy.restaurant.tablemanagement.service.impl.rest;
 
 import io.oasp.gastronomy.restaurant.tablemanagement.common.api.Table;
 import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.Tablemanagement;
@@ -1139,8 +1130,6 @@ In the example, we use the function +getBeanMapper()+. This function provides us
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype;
-
 /**
  * This enum identifies the entity, on which the sorting should be executed.
  *
@@ -1202,8 +1191,6 @@ public enum TableSortByHitEntry {
 
 [source,java]
 ----
-
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to;
 
 import io.oasp.gastronomy.restaurant.general.common.api.datatype.OrderBy;
 import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableSortByHitEntry;
