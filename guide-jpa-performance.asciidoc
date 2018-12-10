@@ -11,9 +11,9 @@ So in case you do not understand what is going on under the hood of JPA, you wil
 
 == N plus 1 Problem
 The most prominent phenomena is call the _N+1 Problem_. 
-We use entities from our https://github.com/oasp/my-thai-star[MTS] demo app as an example to explain the problem.
-There is a https://github.com/oasp/my-thai-star/blob/develop/java/mtsj/core/src/main/java/io/oasp/application/mtsj/dishmanagement/dataaccess/api/DishEntity.java[DishEntity] that has a `@ManyToMany` relation to
-https://github.com/oasp/my-thai-star/blob/develop/java/mtsj/core/src/main/java/io/oasp/application/mtsj/dishmanagement/dataaccess/api/IngredientEntity.java[IngredientEntity].
+We use entities from our https://github.com/devonfw/my-thai-star[MTS] demo app as an example to explain the problem.
+There is a https://github.com/devonfw/my-thai-star/blob/develop/java/mtsj/core/src/main/java/com/devonfw/application/mtsj/dishmanagement/dataaccess/api/DishEntity.java[DishEntity] that has a `@ManyToMany` relation to
+https://github.com/devonfw/my-thai-star/blob/develop/java/mtsj/core/src/main/java/com/devonfw/application/mtsj/dishmanagement/dataaccess/api/IngredientEntity.java[IngredientEntity].
 Now we assume that we want to iterate all ingredients for a dish like this:
 [source,java]
 ----
