@@ -91,7 +91,6 @@ The implementation of the use case typically needs access to the persistent data
 Within a use-case implementation, entities are mapped via a +BeanMapper+ to link:guide-dataaccess-layer#entity[persistent entities]. Let's take a quick look at some of the Ordermanagement methods: 
 [source,java]
 ----
-package io.oasp.application.mtsj.ordermanagement.logic.impl;
 
 @Named
 @Transactional
