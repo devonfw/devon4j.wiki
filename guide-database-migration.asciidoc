@@ -51,7 +51,7 @@ flyway.clean-on-validation-error=false
 ----
 For development environment it is helpful to set both properties to `true` in order to simplify development. For regular environments `+flyway.clean-on-validation-error+` should be `false`.
 
-If you want to use Flyway set the following property in any case to prevent Hibernate from doing changes on the database (pre-configured by default in OASP):
+If you want to use Flyway set the following property in any case to prevent Hibernate from doing changes on the database (pre-configured by default in devonfw):
 
 [source, properties]
 ----
@@ -82,16 +82,16 @@ To integrate DEVON4J with various databases namely Microsoft SQL Server 2008, Po
 
 === Database Integration with Microsoft SQL Server
 
-To integrate DEVON4J with Microsoft SQL Server 2008 , please refer instructions https://github.com/oasp-forge/oasp4j-wiki/wiki/DB-Integration-MSSQL-Server-2008[here] 
+To integrate DEVON4J with Microsoft SQL Server 2008 , please refer instructions link:DB-Integration-MSSQL-Server-2008[here] 
 
 === Database Integration with PostGres
 
-To integrate DEVON4J with PostGres 9.5.4, please refer instructions https://github.com/oasp-forge/oasp4j-wiki/wiki/DB-Integration-PostGres-Server-9.5.4[here]
+To integrate DEVON4J with PostGres 9.5.4, please refer instructions link:DB-Integration-PostGres-Server-9.5.4[here]
 
 === Database Integration with Oracle
 
-To integrate DEVON4J with Oracle 11g, please refer instructions https://github.com/oasp-forge/oasp4j-wiki/wiki/DB-Integration-Oracle11G[here]
+To integrate DEVON4J with Oracle 11g, please refer instructions link:DB-Integration-Oracle11G[here]
 
 === Database Integration with MariaDB
 
-To integrate DEVON4J with MariaDB 10.0.27, please refer instructions https://github.com/oasp-forge/oasp4j-wiki/wiki/DB-Integration-MariaDB-10.0.27[here]
+To integrate DEVON4J with MariaDB 10.0.27, please refer instructions link:DB-Integration-MariaDB-10.0.27[here]
