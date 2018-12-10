@@ -65,7 +65,7 @@ In case you want to switch to or add spring-data support to your devon applicati
 --------
 <!-- Starter for consuming REST services -->
 <dependency>
-  <groupId>io.oasp.java.modules</groupId>
+  <groupId>com.devonfw.java.modules</groupId>
   <artifactId>devon4j-starter-spring-data-jpa</artifactId>
 </dependency>
 --------
