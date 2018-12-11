@@ -9,7 +9,7 @@ The most software developing teams use Feature-Branching to be able to work in p
 
 To use Feature-Toggles with the devonfw, use the Framework http://www.togglz.org/[Togglz] because it has all the features generally needed and provides a great documentation.
 
-For a pretty minimal working example, also see https://github.com/florianluediger/oasp4j[this fork of the oasp4j repository].
+For a pretty minimal working example, also see https://github.com/florianluediger/oasp4j[this fork].
 
 === Preparation
 
