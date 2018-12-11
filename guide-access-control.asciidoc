@@ -196,7 +196,7 @@ public class UcSafeOfferImpl extends ApplicationUc implements UcSafeOffer {
 
 ==== Access Control Schema (deprecated)
 
-The `devon4j-security` module provides a simple and efficient way to define permissions and roles. The file `access-control-schema.xml` is used to define the mapping from groups to permissions (see https://github.com/oasp/oasp4j/blob/develop/oasp4j-samples/oasp4j-sample-core/src/main/resources/config/app/security/access-control-schema.xml[example from sample app]). The general terms discussed above can be mapped to the implementation as follows:
+The `devon4j-security` module provides a simple and efficient way to define permissions and roles. The file `access-control-schema.xml` is used to define the mapping from groups to permissions (see https://github.com/devonfw/my-thai-star/blob/develop/java/mtsj/core/src/main/resources/config/app/security/access-control-schema.xml[example from sample app]). The general terms discussed above can be mapped to the implementation as follows:
 
 .General security terms related to devon4j access control schema
 [options="header", cols="15%,15%,70%"]

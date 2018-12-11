@@ -942,7 +942,7 @@ Web applications need to get data from the server, so we have to expose the meth
 
 This is an example of a REST API for our `Table` use case using JAX-RS. devonfw recommends to use CXF as the implementation for JAX-RS but other libraries following the standard will perform equally.
 
-Also note that the implementation does not follow the canonical +RESTFUL+ approach as Devon proposes a more pragmatic way to use REST. Please refer to the Platform Guide link:guide-service-layer[service layer] chapter for more information on the subject.
+Also note that the implementation does not follow the canonical +RESTFUL+ approach as devonfw proposes a more pragmatic way to use REST. Please refer to the Platform Guide link:guide-service-layer[service layer] chapter for more information on the subject.
 
 
 .TablemanagementRestServiceImpl.java

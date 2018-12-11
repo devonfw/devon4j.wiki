@@ -1,4 +1,4 @@
-= Devon for Java ${project.version}
+= devonfw for Java ${project.version}
 The devonfw community
 ${project.version}, ${buildtime}: Subtitle {doctitle}
 :description: comprehensive documentation for the Java stack of devonfw.

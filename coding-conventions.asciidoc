@@ -22,20 +22,20 @@ For an devonfw based application we use the following Java-Package schema:
 [source]
 «rootpackage».«application».«component».«layer».«scope»[.«detail»]*
 
-E.g. in our example application we find the DAO interfaces for the `ordermanagement` component in the package `io.oasp.application.mtsj.ordermanagement.dataaccess.api.dao`
+E.g. in our example application we find the Spring Data repositories for the `ordermanagement` component in the package `com.devonfw.application.mtsj.ordermanagement.dataaccess.api.repo`
 
 .Segments of package schema
 [options="header"]
 |=============================================
 |*Segment*      | *Description* | *Example*
-|«rootpackage»|Is the basic Java Package name-space of the organization or IT project owning the code following common Java Package conventions. Consists of multiple segments corresponding to the Internet domain of the organization. |`io.oasp.gastronomy`
+|«rootpackage»|Is the basic Java Package name-space of the organization or IT project owning the code following common Java Package conventions. Consists of multiple segments corresponding to the Internet domain of the organization. |`com.devonfw.gastronomy`
 | «application» | The name of the application build in this project. | `devonfw`
 | «component» | The (business) component the code belongs to. It is defined by the business architecture and uses terms from the business domain. Use the implicit component `general` for code not belonging to a specific component (foundation code).| `salesmanagement`
 | «layer» | The name of the technical layer (See link:architecture[technical architecture]) which is one of the predefined layers (`dataaccess`, `logic`, `service`, `batch`, `gui`, `client`) or `common` for code not assigned to a technical layer (datatypes, cross-cutting concerns). | `dataaccess`
 | «scope» | The scope which is one of `api` (official API to be used by other layers or components),`base` (basic code to be reused by other implementations) and `impl` (implementation that should never be imported from outside) | `api`
 | «detail» | Here you are free to further divide your code into sub-components and other concerns according to the size of your component part. | `dao`
 |=============================================
-Please note that for library modules where we use `io.oasp.module` as `«basepackage»` and the name of the module as `«component»`. E.g. the API of our `beanmapping` module can be found in the package `io.oasp.module.beanmapping.common.api`.
+Please note that for library modules where we use `com.devonfw.module` as `«basepackage»` and the name of the module as `«component»`. E.g. the API of our `beanmapping` module can be found in the package `com.devonfw.module.beanmapping.common.api`.
 
 == Code Tasks
 Code spots that need some rework can be marked with the following tasks tags. These are already properly pre-configured in your development environment for auto completion and to view tasks you are responsible for. It is important to keep the number of code tasks low. Therefore every member of the team should be responsible for the overall code quality. So if you change a piece of code and hit a code task that you can resolve in a reliable way do this as part of your change and remove the according tag.

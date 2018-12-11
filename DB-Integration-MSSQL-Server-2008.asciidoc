@@ -4,7 +4,7 @@ toc::[]
 
 # Guide for DBIntegration of MS SQL Server 2008
 
-DEVON4J is by default configured with the H2 Databse.  
+devon4j is by default configured with the H2 Databse.  
 
 ## MSSQL Installation and Configuration using Docker
 
@@ -47,23 +47,23 @@ MSSQL Server 2008 Installation and Configuration
  
 •	In ‘Server Configuration’ step, specify the “Service Accounts” as shown in the screenshot. Click NEXT Button.
 
-image::images/mssql/serviceconfig.png[,align="center",width="350",ServiceConfiguration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/serviceconfig.png"]
+image::images/mssql/serviceconfig.png[,align="center",width="350",ServiceConfiguration,link="https://github.com/devonfw-wiki/devon4j/wiki/images/mssql/serviceconfig.png"]
 
 •	In ‘Database Engine Configuration’ step, specify the “Authentication Mode” as shown in the screenshot. Click NEXT Button.
 
-image::images/mssql/databaseconfig.png[,align="center",width="350",DatabaseConfiguration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/databaseconfig.png"]
+image::images/mssql/databaseconfig.png[,align="center",width="350",DatabaseConfiguration,link="https://github.com/devonfw-wiki/devon4j/wiki/images/mssql/databaseconfig.png"]
 
 •	In ‘Analysis Services Configuration’ step, specify the “Account Provisioning” as shown in the screenshot. Click NEXT Button.
 
-image::images/mssql/servicesconfig.png[,align="center",width="350",ServicesConfiguration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/servicesconfig.png"]
+image::images/mssql/servicesconfig.png[,align="center",width="350",ServicesConfiguration,link="https://github.com/devonfw-wiki/devon4j/wiki/images/mssql/servicesconfig.png"]
  
 •	In ‘Reporting Services Configuration’ step, specify the “reporting service configuration mode” as shown in the screenshot. Click NEXT Button.
 
-image::images/mssql/reportingconfig.png[,align="center",width="350",ReportingConfiguration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/reportingconfig.png"]
+image::images/mssql/reportingconfig.png[,align="center",width="350",ReportingConfiguration,link="https://github.com/devonfw-wiki/devon4j/wiki/images/mssql/reportingconfig.png"]
  
 •	In ‘Error and Usage Reporting’ step, check if you want to automatically send information to the server, as shown in screenshot. Click NEXT Button.
 
-image::images/mssql/reportingconfig.png[,align="center",width="350",UsageConfiguration,link="https://github.com/oasp-forge/oasp4j-wiki/wiki/images/mssql/usageconfig.png"]
+image::images/mssql/reportingconfig.png[,align="center",width="350",UsageConfiguration,link="https://github.com/devonfw-wiki/devon4j/wiki/images/mssql/usageconfig.png"]
  
 •	Alternatively, you can select the default configuration for above steps and complete the installation.  
 
@@ -107,7 +107,7 @@ ALTER TABLE [dbo].[schema_version] ADD  DEFAULT (getdate()) FOR [installed_on]
 GO
 --------
 
-•	Add the dependency for MSSQLServer 2008 jdbc driver in oasp4j-sample-core/_pom.xml_. 
+•	Add the dependency for MSSQLServer 2008 jdbc driver in devon4j core module _pom.xml_. 
 
 [source,java]
 --------
@@ -118,7 +118,7 @@ GO
 </dependency>
 --------
 
-•	Uncomment the query to retrieve id’s from Bill table for *payed=1* in oasp4j-sample-core/src/main/resources/META-INF/_orm.xml_ and comment the one for H2 Database. Uncomment code below:
+•	Uncomment the query to retrieve id’s from Bill table for *payed=1* in devon4j core module src/main/resources/META-INF/_orm.xml_ and comment the one for H2 Database. Uncomment code below:
 
 [source,java]
 --------
@@ -127,7 +127,7 @@ GO
 </named-native-query>
 --------
 	
-•	Change the value of following property ‘spring.datasource.url’ in following file ‘oasp4j-sample-core/src/main/resources/config/_application-mssql.properties_’. Accordingly, change the following properties:
+•	Change the value of following property ‘spring.datasource.url’ in following file ‘devon4j-sample-core/src/main/resources/config/_application-mssql.properties_’. Accordingly, change the following properties:
         * Hostname
 	* Port
 	* Database Name
@@ -136,17 +136,17 @@ GO
 
 •       Run the script core/src/test/setup/mssqldb.bat for Windows Environment and the script core/src/test/setup/mssqldb.sh for Unix/Linux Environments.
 
-•	Comment the spring active profile *h2mem* and uncomment the spring active profile *mssql* in oasp4j-sample-core/src/main/resources/config/_application.properties_.
+•	Comment the spring active profile *h2mem* and uncomment the spring active profile *mssql* in devon4j core module src/main/resources/config/_application.properties_.
 
-•	Uncomment the line that has spring active profile *junit* and *mssql* separated by comma and comment the line has spring active profiles *junit* in the file oasp4j-sample-core/src/test/resources/config/_application.properties_. 
+•	Uncomment the line that has spring active profile *junit* and *mssql* separated by comma and comment the line has spring active profiles *junit* in the file devon4j-sample-core/src/test/resources/config/_application.properties_. 
 
-*Note*: Make sure that JUNIT Test cases run successfully for DEVON4J Project using the command *‘mvn clean install’*.
+*Note*: Make sure that JUNIT Test cases run successfully for devon4j Project using the command *‘mvn clean install’*.
 
-Assuming that DEVON4J is integrated with *MS SQL Server 2008*, following are the steps to enable H2 Database.
+Assuming that devon4j is integrated with *MS SQL Server 2008*, following are the steps to enable H2 Database.
 
 ## Disabling MSSQL Server 2008 and enabling H2 Database
 
-•	Comment the dependency for MSSQLServer 2008 jdbc driver in oasp4j-sample-core/_pom.xml_. 
+•	Comment the dependency for MSSQLServer 2008 jdbc driver in devon4j core module _pom.xml_. 
 
 [source,java]
 --------
@@ -160,7 +160,7 @@ Assuming that DEVON4J is integrated with *MS SQL Server 2008*, following are the
 -->
 --------
 
-•	Uncomment the query to retrieve id’s from Bill table for *payed=true* in oasp4j-sample-core/src/main/resources/META-INF/_orm.xml_ and comment the one that exists for MS SQL Server. 
+•	Uncomment the query to retrieve id’s from Bill table for *payed=true* in devon4j-sample-core/src/main/resources/META-INF/_orm.xml_ and comment the one that exists for MS SQL Server. 
 
 [source,java]
 --------
@@ -171,11 +171,11 @@ Assuming that DEVON4J is integrated with *MS SQL Server 2008*, following are the
 
 •	Run the script core/src/test/setup/disablemssqldb.bat for Windows Environment and the script core/src/test/setup/disablemssqldb.sh for Unix/Linux Environments.
 
-•	Uncomment the spring active profile *h2mem* and comment the spring active profile *mssql* in oasp4j-sample-core/src/main/resources/config/_application.properties_
+•	Uncomment the spring active profile *h2mem* and comment the spring active profile *mssql* in devon4j-sample-core/src/main/resources/config/_application.properties_
 
-•	Uncomment the line that has spring active profile *junit* and comment the line has spring active profiles *junit* and *mssql* separated by comma in the file oasp4j-sample-core/src/test/resources/config/_application.properties_ 
+•	Uncomment the line that has spring active profile *junit* and comment the line has spring active profiles *junit* and *mssql* separated by comma in the file devon4j-sample-core/src/test/resources/config/_application.properties_ 
 
-*Note*: Make sure that JUNIT Test cases run successfully for DEVON4J Project using the command *‘mvn clean install’*.
+*Note*: Make sure that JUNIT Test cases run successfully for devon4j Project using the command *‘mvn clean install’*.
 
 ## Run the sample application with the Angular JS Client
  
@@ -185,4 +185,4 @@ Assuming that DEVON4J is integrated with *MS SQL Server 2008*, following are the
  
 •	Follow the steps mentioned https://github.com/devonfw/devon/wiki/getting-started-deployment-on-tomcat[here]
 
-**Note** : One has to recompile DEVON4J project by executing the command *mvn clean install* in *devon4j* project after doing the changes mentioned in the above said instructions.   
+**Note** : One has to recompile devon4j project by executing the command *mvn clean install* in *devon4j* project after doing the changes mentioned in the above said instructions.   

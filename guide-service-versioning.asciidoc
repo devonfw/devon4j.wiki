@@ -134,7 +134,7 @@ We suggest to always add the version schema to the service URL to be prepared fo
 
 == Practice
 So assuming you know that you have to do service versioning the question is how to do it practically in the code.
-The approach is as following for your DEVON4J project in case of code-first:
+The approach is as following for your devon4j project in case of code-first:
 
 * Determine which types in the code need to be changed. That is for sure the API and implementation of the according service but most likely also impacts transfer objects and potentially even datatypes.
 * Create new packages for all these concerned types containing the current version number (e.g. `v1`).

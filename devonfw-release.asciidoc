@@ -3,7 +3,7 @@ toc::[]
 
 = Creating a Release
 
-This page documents how to create and publish a release of DEVON4J.
+This page documents how to create and publish a release of devon4j.
 
 For each release there is a https://github.com/devonfw/devon4j/milestones[milestone] that contains an issue for creating the release itself (the github issue of that issue is referred as +«issue»+). The release version is referred as «x.y.z».
 
@@ -45,7 +45,7 @@ git tag
 ```
 
 === Configure OSSRH
-For publishing artifacts to OSSRH, we need an OSSRH account with necessary rights for publishing and managing staging repositories. And configure this account in Devon distribution to create connection and deploy to OSSRH.
+For publishing artifacts to OSSRH, we need an OSSRH account with necessary rights for publishing and managing staging repositories. And configure this account in devonfw distribution to create connection and deploy to OSSRH.
 
 * If you do not already have an account on OSSRH, create an account on the link below
 https://issues.sonatype.org/secure/Signup!default.jspa

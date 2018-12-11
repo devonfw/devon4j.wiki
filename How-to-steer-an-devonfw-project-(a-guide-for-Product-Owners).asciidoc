@@ -26,7 +26,7 @@ Pro Git is an excellent and free online book https://git-scm.com/book/en/v2[http
 
 Every project MUST have a README file (see down) OR use the Wiki for it´s documentation.
 
-Every project MUST have a CONTRIBUTING file and MUST have a Code of Conduct (see down). We maintain the “official” Covenant Code of Conduct that must be present in every devonfw or Devonfw project at the root folder as CODE_OF_CONDUCT.asciidoc or CODE_OF_CONDUCT.md here:
+Every project MUST have a CONTRIBUTING file and MUST have a Code of Conduct (see down). We maintain the “official” Covenant Code of Conduct that must be present in every devonfw or devonfw project at the root folder as CODE_OF_CONDUCT.asciidoc or CODE_OF_CONDUCT.md here:
 
 See: https://github.com/devonfw/devon/wiki/Contributing-Code-of-Conduct[https://github.com/devonfw/devon/wiki/Contributing-Code-of-Conduct]
 
@@ -134,7 +134,7 @@ The documentation minimally should contain:
 
 The Product Owners and contributors are principally working on the their projects without any commitment that their contributions merit financially compensation. From within Capgemini it can be decided to have work done within working hours. And to, effectively, financially compensate for activities. Quite a few people are supported by budget provided for by either the SBU or their local BU.
 
-Apart from direct support their is a permanent support team available, the devonfw core team. The product owner can ask for support for particular issues. The Devonfw (platform) Product Owner decides is an issue merits supports by the devonfw core team. Following this, the devonfw core team Team Leader can assign resources to the issue.
+Apart from direct support their is a permanent support team available, the devonfw core team. The product owner can ask for support for particular issues. The devonfw (platform) Product Owner decides is an issue merits supports by the devonfw core team. Following this, the devonfw core team Team Leader can assign resources to the issue.
 
 The Product Owner should directly communicate and work together with the assigned resource. The PO is responsible for a clear definition of User Story, task description and Definition of Done/Acceptance criteria. The PO communicates with the devonfw core team lead about progression and high-level task status.
 

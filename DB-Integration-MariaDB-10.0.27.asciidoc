@@ -4,9 +4,9 @@ toc::[]
 
 # Guide for DBIntegration of MariaDB
 
-DEVON4J is by default configured with the H2 Databse. 
+devon4j is by default configured with the H2 Databse. 
  
-To integrate DEVON4J with the MariaDB 10.0.27, as a first step, MariaDB 10.0.27 Database has to be installed .  Follow the link [here](https://mariadb.com/kb/en/mariadb/installing-mariadb-msi-packages-on-windows/) to install MariaDB 10.0.27
+To integrate devon4j with the MariaDB 10.0.27, as a first step, MariaDB 10.0.27 Database has to be installed .  Follow the link [here](https://mariadb.com/kb/en/mariadb/installing-mariadb-msi-packages-on-windows/) to install MariaDB 10.0.27
 
 
 ## Using MariaDB with docker
@@ -60,7 +60,7 @@ ENGINE=InnoDB
 ;
 --------
  
-•	Uncomment the dependency for MariaDB 10.0.27 Java Connector in oasp4j-sample-core/_pom.xml_. Dependency for MariaDB 10.0.27 is as follows : 
+•	Add the dependency for MariaDB 10.0.27 Java Connector in devon4j core module _pom.xml_. Dependency for MariaDB 10.0.27 is as follows : 
 
 [source,java]
 --------
@@ -71,7 +71,7 @@ ENGINE=InnoDB
 </dependency>
 --------
 
-•	Change the value of following property ‘spring.datasource.url’ in following file ‘oasp4j-sample-core/src/main/resources/config/_application-mysql.properties_’. Accordingly, change the following properties
+•	Change the value of following property ‘spring.datasource.url’ in devon4j core module  file ‘src/main/resources/config/_application-mysql.properties_’. Accordingly, change the following properties
 
 	* Hostname
 	* Port
@@ -79,22 +79,22 @@ ENGINE=InnoDB
 	* spring.datasource.username
 	* spring.datasource.password
 
-•	Comment the spring active profile *h2mem* and uncomment the spring active profile *mysql* in oasp4j-sample-core/src/main/resources/config/_application.properties_
+•	Comment the spring active profile *h2mem* and uncomment the spring active profile *mysql* in core module /src/main/resources/config/_application.properties_
 
-•	Comment the line that has spring active profile *junit* and uncomment the line that has spring active profiles *junit* and *mysql* separated by comma in the file oasp4j-sample-core/src/test/resources/config/_application.properties_
+•	Comment the line that has spring active profile *junit* and uncomment the line that has spring active profiles *junit* and *mysql* separated by comma in the core module src/test/resources/config/_application.properties_
 
 •	Run the script core/src/test/setup/mariadb.bat for Windows Environment and the script core/src/test/setup/mariadb.sh for Unix/Linux Environments.* 
 
-•	Open /oasp4j-sample-core/src/test/java/io/oasp/gastronomy/restaurant/tablemanagement/service/impl/rest/TablemanagementRestServiceTest.java. In test testSaveTable() & testFindTablesByPost() change the waiterId from 2L to 3L.
+•	Open /devon4j-sample-core/src/test/java/io/oasp/gastronomy/restaurant/tablemanagement/service/impl/rest/TablemanagementRestServiceTest.java. In test testSaveTable() & testFindTablesByPost() change the waiterId from 2L to 3L.
 
 
-*Note*: Make sure that JUNIT Test cases run successfully for DEVON4J Project using the command *‘mvn clean install’*.
+*Note*: Make sure that JUNIT Test cases run successfully for devon4j Project using the command *‘mvn clean install’*.
 
-Assuming that DEVON4J is integrated with MariaDB 10.0.27, following are the steps to enable H2 Database
+Assuming that devon4j is integrated with MariaDB 10.0.27, following are the steps to enable H2 Database
 
 ## Disabling MariaDB and enabling H2 Database
 
-•	Comment the dependency for MariaDB 10.0.27 Java Connector in oasp4j-sample-core/_pom.xml_. Dependency for MariaDB 10.0.27 is as follows 
+•	Comment the dependency for MariaDB 10.0.27 Java Connector in devon4j core module _pom.xml_. Dependency for MariaDB 10.0.27 is as follows 
 
 [source,java]
 --------
@@ -107,13 +107,13 @@ Assuming that DEVON4J is integrated with MariaDB 10.0.27, following are the step
 -->
 --------
 
-•	Comment the spring active profile *mysql* and uncomment the spring active profile *h2mem* in oasp4j-sample-core/src/main/resources/config/_application.properties_
+•	Comment the spring active profile *mysql* and uncomment the spring active profile *h2mem* in core module src/main/resources/config/_application.properties_
 
-•	Uncomment the line that has spring active profile *junit* and comment the line that has spring active profiles *junit* and *mysql* separated by comma in the file oasp4j-sample-core/src/test/resources/config/_application.properties_.
+•	Uncomment the line that has spring active profile *junit* and comment the line that has spring active profiles *junit* and *mysql* separated by comma in the file core module src/test/resources/config/_application.properties_.
 
 •	Run the script core/src/test/setup/disablemariadb.bat for Windows Environment and the script core/src/test/setup/disablemariadb.sh for Unix/Linux Environments.
 
-*Note*: Make sure that JUNIT Test cases run successfully for DEVON4J Project using the command *‘mvn clean install’*.
+*Note*: Make sure that JUNIT Test cases run successfully for devon4j Project using the command *‘mvn clean install’*.
 
 ## Run the sample application with the Angular JS Client 
 
@@ -123,4 +123,4 @@ Assuming that DEVON4J is integrated with MariaDB 10.0.27, following are the step
 
 •	Follow the steps mentioned https://github.com/devonfw/devon/wiki/getting-started-deployment-on-tomcat[here]
 
-**Note** : One has to recompile DEVON4J project by executing the command *mvn clean install* in *devon4j* project after doing the changes mentioned in the above said instructions.   
+**Note** : One has to recompile devon4j project by executing the command *mvn clean install* in *devon4j* project after doing the changes mentioned in the above said instructions.   
