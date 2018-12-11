@@ -72,6 +72,10 @@ Configuration XML-files reside in an adequately named subfolder of:
 === Batch configuration
 In the directory `src/main/resources/config/app/batch` we place the configuration for the batch jobs. Each file within this directory represents one batch job. See link:guide-batch-layer[batch-layer] for further details.
 
+=== BeanMapper Configuration
+In the directory `src/main/resources/config/app/common` we place the configuration for the bean-mapping.
+See link:guide-beanmapping#bean-mapper-configuration[bean-mapper configuration] for further details.
+
 === Security configuration
 The abstract base class `BaseWebSecurityConfig` should be extended to configure web application security thoroughly.
 A basic and secure configuration is provided which can be overridden or extended by subclasses.
