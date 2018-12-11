@@ -21,13 +21,13 @@ For a complete documentation see the http://docs.spring.io/spring-boot/docs/curr
 
 With spring-boot you provide a simple _main class_ (also called starter class) like this:
 //Using new SpringBootApp now
-//io.oasp.application.mtsj
+com.devonfw.mtsj.application
 [source, java]
 ----
 @SpringBootApplication(exclude = { EndpointAutoConfiguration.class })
-@EntityScan(basePackages = { "io.oasp.application.mtsj" }, basePackageClasses = { AdvancedRevisionEntity.class })
+@EntityScan(basePackages = { "com.devonfw.mtsj.application" }, basePackageClasses = { AdvancedRevisionEntity.class })
 @EnableGlobalMethodSecurity(jsr250Enabled = true)
-@ComponentScan(basePackages = { "io.oasp.application.mtsj.general", "io.oasp.application.mtsj" })
+@ComponentScan(basePackages = { "com.devonfw.mtsj.application.general", "com.devonfw.mtsj.application" })
 public class SpringBootApp {
 
   /**
@@ -71,6 +71,10 @@ Configuration XML-files reside in an adequately named subfolder of:
 
 === Batch configuration
 In the directory `src/main/resources/config/app/batch` we place the configuration for the batch jobs. Each file within this directory represents one batch job. See link:guide-batch-layer[batch-layer] for further details.
+
+=== BeanMapper Configuration
+In the directory `src/main/resources/config/app/common` we place the configuration for the bean-mapping.
+See link:guide-beanmapping#bean-mapper-configuration[bean-mapper configuration] for further details.
 
 === Security configuration
 The abstract base class `BaseWebSecurityConfig` should be extended to configure web application security thoroughly.

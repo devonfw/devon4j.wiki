@@ -18,22 +18,38 @@ public UserEto mapUser(UserEntity source) {
 }
 ----
 
-Therefore we are using a +BeanMapper+ for this purpose that makes our lives a lot easier.
+Therefore we are using a `BeanMapper` for this purpose that makes our lives a lot easier.
 
 == Bean-Mapper Dependency
-To get access to the +BeanMapper+ we use this dependency in our POM:
+To get access to the `BeanMapper` we use this dependency in our POM:
 
 [source,xml]
 ----
     <dependency>
-      <groupId>io.oasp.java</groupId>
+      <groupId>com.devonfw.java</groupId>
       <artifactId>devon4j-beanmapping</artifactId>
     </dependency>
 ----
-//io.oasp.application.mtsj.usermanagement.logic.impl
-//Replaced old example with a new one that exists
+== Bean-Mapper Configuration
+The `BeanMapper` implementation is based on an existing open-source bean mapping framework. 
+In case of Dozer the mapping is configured `src/main/resources/config/app/common/dozer-mapping.xml`.
+
+See the my-thai-star https://github.com/devonfw/my-thai-star/blob/develop/java/mtsj/core/src/main/resources/config/app/common/dozer-mapping.xml[dozer-mapping.xml] as an example.
+Important is that you configure all your custom datatypes as `<copy-by-reference>` tags and have the mapping from `PersistenceEntity` (`ApplicationPersistenceEntity`) to `AbstractEto` configured properly:
+[source,xml]
+----
+ <mapping type="one-way">
+    <class-a>com.devonfw.module.basic.common.api.entity.PersistenceEntity</class-a>
+    <class-b>com.devonfw.module.basic.common.api.to.AbstractEto</class-b>
+    <field custom-converter="com.devonfw.module.beanmapping.common.impl.dozer.IdentityConverter">
+      <a>this</a>
+      <b is-accessible="true">persistentEntity</b>
+    </field>
+</mapping>
+----
+
 == Bean-Mapper Usage
-Then we can get the +BeanMapper+ via link:guide-dependency-injection[dependency-injection] what we typically already provide by an abstract base class (e.g. +AbstractUc+). Now we can solve our problem very easy:
+Then we can get the `BeanMapper` via link:guide-dependency-injection[dependency-injection] what we typically already provide by an abstract base class (e.g. `AbstractUc`). Now we can solve our problem very easy:
 
 [source,java]
 ----
@@ -44,5 +60,3 @@ return getBeanMapper().map(resultEntity, UserEto.class);
 ----
 
 There is also additional support for mapping entire collections.
-
-Dozer has been configured as Spring bean in the file +src/main/resources/config/app/common/beans-dozer.xml+.

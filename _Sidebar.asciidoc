@@ -62,4 +62,4 @@
 === For Core-Developers
 * link:devonfw-release[Release Process]
 * link:devonfw-release[Release Process]
-* link:How-to-steer-an-OASP-project-(a-guide-for-Product-Owners)[How to steer an devonfw Project]
+* link:How-to-steer-an-devonfw-project-(a-guide-for-Product-Owners)[How to steer an devonfw Project]

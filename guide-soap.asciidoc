@@ -28,7 +28,7 @@ And here is a simple implementation of the service:
 [source,java]
 --------
 @Named("TablemanagementWebService")
-@WebService(endpointInterface = "io.oasp.gastronomy.restaurant.tablemanagement.service.api.ws.TablemanagmentWebService")
+@WebService(endpointInterface = "com.devonfw.application.mtsj.tablemanagement.service.api.ws.TablemanagmentWebService")
 public class TablemanagementWebServiceImpl implements TablemanagmentWebService {
 
   private Tablemanagement tableManagement;

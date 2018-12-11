@@ -259,8 +259,8 @@ To integrate the devon4j-security provided access control schema, you can simply
     </constructor-arg>
 </bean>
   
-<bean id="AccessControlProvider" class="io.oasp.module.security.common.impl.accesscontrol.AccessControlProviderImpl"/>
-<bean id="AccessControlSchemaProvider" class="io.oasp.module.security.common.impl.accesscontrol.AccessControlSchemaProviderImpl"/>
+<bean id="AccessControlProvider" class="com.devonfw.module.security.common.base.accesscontrol.AccessControlProviderImpl"/>
+<bean id="AccessControlSchemaProvider" class="com.devonfw.module.security.common.base.accesscontrol.AccessControlSchemaProviderImpl"/>
 ----
 
 ==== Configuration on URL level
@@ -299,7 +299,6 @@ The authorization (in terms of Spring security "access management") can be enabl
 As state of the art devon4j will focus on role-based authorization to cope with authorization for executing use case of an application. 
 We will use the JSR250 annotations, mainly `@RolesAllowed`, for authorizing method calls against the permissions defined in the annotation body. This has to be done for each use-case method in logic layer. Here is an example:
 //Changed example -still need to adjust the text
-//io.oasp.application.mtsj.ordermanagement.logic.impl
 [source,java]
 ----
 public class OrdermanagementImpl extends AbstractComponentFacade implements Ordermanagement {

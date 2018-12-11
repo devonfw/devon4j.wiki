@@ -7,7 +7,7 @@ For database auditing we use http://envers.jboss.org/[hibernate envers]. If you 
 [source,xml]
 ----
 <dependency>
-  <groupId>com.devonfw.java.starters</groupId>
+  <groupId>com.devonfw.java.modules</groupId>
   <artifactId>devon4j-jpa-envers</artifactId>
 </dependency>
 ----

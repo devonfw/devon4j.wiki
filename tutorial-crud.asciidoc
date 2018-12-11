@@ -12,11 +12,11 @@ It is important to mention devonfw packaging convention. devonfw uses a strict p
 
 In our example application we find the different classes in this packages:
 
-* Entity and DAO: +io.oasp.application.mtsj.ordermanagement.dataaccess.api[.<detail>]+
+* Entity and DAO: +com.devonfw.application.mtsj.ordermanagement.dataaccess.api[.<detail>]+
 
-* Logic: +io.oasp.application.mtsj.ordermanagement.logic[.<detail>]+
+* Logic: +com.devonfw.application.mtsj.ordermanagement.logic[.<detail>]+
 
-* Services: +io.oasp.application.mtsj.ordermanagement.service[.<detail>]+
+* Services: +com.devonfw.application.mtsj.ordermanagement.service[.<detail>]+
 
 For more information you can consult link:coding-conventions#packages[packaging devonfw documentation]
 
@@ -26,9 +26,8 @@ We are going to create a `Order` entity. First, we are going to create the `Orde
 
 [source,java]
 ----
-package io.oasp.application.mtsj.ordermanagement.common.api;
 
-import io.oasp.application.mtsj.general.common.api.ApplicationEntity;
+import com.devonfw.application.mtsj.general.common.api.ApplicationEntity;
 
 public interface Order extends ApplicationEntity {
 
@@ -55,7 +54,6 @@ As you can see, Table should extend `ApplicationEntity` class. This class provid
 // [source,java]
 // ----
 
-// package io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype;
 
 // /**
 //  * Represents the state table.
@@ -98,7 +96,6 @@ Finally, we should create the entity implementation:
 [source,java]
 ----
 
-package io.oasp.application.mtsj.ordermanagement.dataaccess.api;
 
 import java.util.List;
 
@@ -111,13 +108,13 @@ import javax.persistence.OneToOne;
 import javax.persistence.Table;
 import javax.persistence.Transient;
 
-import io.oasp.application.mtsj.bookingmanagement.dataaccess.api.BookingEntity;
-import io.oasp.application.mtsj.bookingmanagement.dataaccess.api.InvitedGuestEntity;
-import io.oasp.application.mtsj.general.dataaccess.api.ApplicationPersistenceEntity;
-import io.oasp.application.mtsj.ordermanagement.common.api.Order;
+import com.devonfw.application.mtsj.bookingmanagement.dataaccess.api.BookingEntity;
+import com.devonfw.application.mtsj.bookingmanagement.dataaccess.api.InvitedGuestEntity;
+import com.devonfw.application.mtsj.general.dataaccess.api.ApplicationPersistenceEntity;
+//import io.oasp.application.mtsj.ordermanagement.common.api.Order;
 
 /**
- * The {@link io.oasp.application.mtsj.general.dataaccess.api.ApplicationPersistenceEntity persistent entity} for
+ * The {@link com.devonfw.application.mtsj.general.dataaccess.api.ApplicationPersistenceEntity persistent entity} for
  * {@link Order}.
  */
 @Entity
@@ -293,19 +290,18 @@ For example, we are going to add a validation in TableEntity to validate number 
 
 Data Acccess Objects (DAOs) are part of the persistence layer. They are responsible for a specific entity and should be named <entity>Dao[Impl]. The DAO offers the so called CRUD-functionalities (create, retrieve, update, delete) for the corresponding entity. Additionally a DAO may offer advanced operations such as search or locking methods.
 
-For each DAO there is an interface named <entity>Dao that defines the API. For CRUD support and common naming methods we derive it from the interface `io.oasp.application.mtsj.ordermanagement.dataaccess.api.dao`.
+For each DAO there is an interface named <entity>Dao that defines the API. For CRUD support and common naming methods we derive it from the interface `com.devonfw.application.mtsj.general.dataaccess.api.dao`.
 
 .OrderDao.java
 
 [source,java]
 ----
 
-package io.oasp.application.mtsj.ordermanagement.dataaccess.api.dao;
 
-import io.oasp.application.mtsj.general.dataaccess.api.dao.ApplicationDao;
-import io.oasp.application.mtsj.ordermanagement.dataaccess.api.OrderEntity;
-import io.oasp.application.mtsj.ordermanagement.logic.api.to.OrderSearchCriteriaTo;
-import io.oasp.module.jpa.common.api.to.PaginatedListTo;
+// import io.oasp.application.mtsj.general.dataaccess.api.dao.ApplicationDao;
+import com.devonfw.application.mtsj.ordermanagement.dataaccess.api.OrderEntity;
+import com.devonfw.application.mtsj.ordermanagement.logic.api.to.OrderSearchCriteriaTo;
+import com.devonfw.module.jpa.common.api.to.PaginatedListTo;
 
 /**
  * Data access interface for Order entities
@@ -333,8 +329,6 @@ This is the DAO implementation for our table sample:
 [source,java]
 ----
 
-package io.oasp.application.mtsj.ordermanagement.dataaccess.impl.dao;
-
 import java.util.List;
 
 import javax.inject.Named;
@@ -343,13 +337,13 @@ import com.mysema.query.alias.Alias;
 import com.mysema.query.jpa.impl.JPAQuery;
 import com.mysema.query.types.path.EntityPathBase;
 
-import io.oasp.application.mtsj.general.dataaccess.base.dao.ApplicationDaoImpl;
-import io.oasp.application.mtsj.ordermanagement.dataaccess.api.OrderEntity;
-import io.oasp.application.mtsj.ordermanagement.dataaccess.api.dao.OrderDao;
-import io.oasp.application.mtsj.ordermanagement.logic.api.to.OrderSearchCriteriaTo;
-import io.oasp.module.jpa.common.api.to.OrderByTo;
-import io.oasp.module.jpa.common.api.to.OrderDirection;
-import io.oasp.module.jpa.common.api.to.PaginatedListTo;
+import com.cap.jumpthequeue.general.dataaccess.base.dao.ApplicationDaoImpl;
+import com.devonfw.application.mtsj.ordermanagement.dataaccess.api.OrderEntity;
+// import io.oasp.application.mtsj.ordermanagement.dataaccess.api.dao.OrderDao;
+import com.devonfw.application.mtsj.ordermanagement.logic.api.to.OrderSearchCriteriaTo;
+// import io.oasp.module.jpa.common.api.to.OrderByTo;
+// import io.oasp.module.jpa.common.api.to.OrderDirection;
+import com.devonfw.module.jpa.common.api.to.PaginatedListTo;
 
 /**
  * This is the implementation of {@link OrderDao}.
@@ -469,7 +463,7 @@ devonfw advises to specify all queries in one mapping file called NamedQueries.x
 <entity-mappings version="1.0" xmlns="http://java.sun.com/xml/ns/persistence/orm" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemalocation="http://java.sun.com/xml/ns/persistence/orm http://java.sun.com/xml/ns/persistence/orm_1_0.xsd">
 
   <named-query name="get.free.tables">
-    <query><!--[CDATA[SELECT t FROM Table t WHERE t.state = io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState.FREE]]--></query>
+    <query><!--[CDATA[SELECT t FROM Table t WHERE t.state = com.devonfw.gastronomy.restaurant.common.datatype.TableState.FREE]]--></query>
   </named-query>
 
 </entity-mappings>
@@ -481,8 +475,6 @@ To avoid redundant occurrences of the query name we define the constants for eac
 .NamedQueries.java
 [source,java]
 ----
-
-package io.oasp.gastronomy.restaurant.general.common.api.constants;
 
 /**
  * Constants of the named queries defined in ``NamedQueries.xml``.
@@ -518,9 +510,7 @@ In devonfw, we propose to divide the CRUD logic into different files to sepparat
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase;
-
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
+import com.devonfw.application.mtsj.bookingmanagement.logic.api.to.TableEto;
 
 import java.util.List;
 
@@ -561,14 +551,12 @@ public interface UcFindTable {
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl.usecase;
-
-import io.oasp.gastronomy.restaurant.general.common.api.constants.PermissionConstants;
-import io.oasp.gastronomy.restaurant.general.logic.api.UseCase;
-import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.TableEntity;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcFindTable;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.base.usecase.AbstractTableUc;
+import com.devonfw.application.mtsj.general.common.api.constants.PermissionConstants;
+import com.devonfw.application.mtsj.general.logic.api.UseCase;
+import com.devonfw.application.mtsj.general.dataaccess.api.TableEntity;
+import com.devonfw.application.mtsj.general.logic.api.to.TableEto;
+import com.devonfw.application.mtsj.general.logic.api.usecase.UcFindTable;
+import com.devonfw.application.mtsj.general.logic.base.usecase.AbstractTableUc;
 
 import java.util.List;
 
@@ -624,9 +612,7 @@ public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase;
-
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
+import com.devonfw.application.mtsj.general.logic.api.to.TableEto;
 
 import javax.validation.Valid;
 
@@ -660,16 +646,14 @@ public interface UcManageTable {
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl.usecase;
-
-import io.oasp.gastronomy.restaurant.general.common.api.constants.PermissionConstants;
-import io.oasp.gastronomy.restaurant.general.common.api.exception.IllegalEntityStateException;
-import io.oasp.gastronomy.restaurant.general.logic.api.UseCase;
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableState;
-import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.TableEntity;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcManageTable;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.base.usecase.AbstractTableUc;
+import com.devonfw.application.mtsj.general.common.api.constants.PermissionConstants;
+import com.devonfw.application.mtsj.general.common.api.exception.IllegalEntityStateException;
+import com.devonfw.application.mtsj.general.logic.api.UseCase;
+import com.devonfw.gastronomy.restaurant.common.datatype.TableState;
+import com.devonfw.application.mtsj.bookingmanagement.dataaccess.api.TableEntity;
+import com.devonfw.application.mtsj.bookingmanagement.logic.api.to.TableEto;
+import com.devonfw.application.mtsj.bookingmanagement.logic.api.usecase.UcManageTable;
+import com.devonfw.application.mtsj.bookingmanagement.logic.base.usecase.AbstractTableUc;
 
 import java.util.Objects;
 
@@ -734,10 +718,9 @@ As you can see, implementation classes extend AbstractTableUC class. This class 
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.base.usecase;
 
-import io.oasp.gastronomy.restaurant.general.logic.base.AbstractUc;
-import io.oasp.gastronomy.restaurant.tablemanagement.dataaccess.api.dao.TableDao;
+import com.devonfw.application.mtsj.general.logic.base.AbstractUc;
+import com.devonfw.application.mtsj.bookingmanagement.logic.impl.BookingmanagementImpl;
 
 import javax.inject.Inject;
 
@@ -777,10 +760,8 @@ Finally, we are going to create an interface and the implementating class that j
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api;
-
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcFindTable;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcManageTable;
+import com.devonfw.application.mtsj.general.logic.api.usecase.UcFindTable;
+import com.devonfw.application.mtsj.bookingmanagement.logic.api.usecase.UcManageTable;
 
 /**
  * Interface for TableManagement component.
@@ -797,14 +778,12 @@ public interface Tablemanagement extends UcFindTable, UcManageTable {
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.impl;
-
-import io.oasp.gastronomy.restaurant.general.common.base.AbstractBeanMapperSupport;
-import io.oasp.gastronomy.restaurant.general.logic.api.UseCase;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.Tablemanagement;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcFindTable;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcManageTable;
+import com.devonfw.application.mtsj.general.common.base.AbstractBeanMapperSupport;
+import com.devonfw.application.mtsj.general.logic.api.UseCase;
+// import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.Tablemanagement;
+import com.devonfw.application.mtsj.bookingmanagement.logic.api.to.TableEto;
+import com.devonfw.application.mtsj.general.logic.api.usecase.UcFindTable;
+import com.devonfw.application.mtsj.bookingmanagement.logic.api.usecase.UcManageTable;
 
 import java.util.List;
 
@@ -915,22 +894,20 @@ So, finally, we have to create a class to declare the RollesAllowed annotation v
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.general.common.api.constants;
-
 /**
  * Contains constants for the keys of all
- * {@link io.oasp.module.security.common.api.accesscontrol.AccessControlPermission}s.
+ * {@link com.devonfw.module.security.common.api.accesscontrol.AccessControlPermission}s.
  *
  */
 public abstract class PermissionConstants {
 
-  /** {@link io.oasp.module.security.common.api.accesscontrol.AccessControlPermission} to retrieve table. */
+  /** {@link com.devonfw.module.security.common.api.accesscontrol.AccessControlPermission} to retrieve table. */
   public static final String FIND_TABLE = "FindTable";
 
-  /** {@link io.oasp.module.security.common.api.accesscontrol.AccessControlPermission} to save table. */
+  /** {@link com.devonfw.module.security.common.api.accesscontrol.AccessControlPermission} to save table. */
   public static final String SAVE_TABLE = "SaveTable";
 
-  /** {@link io.oasp.module.security.common.api.accesscontrol.AccessControlPermission} to remove table. */
+  /** {@link com.devonfw.module.security.common.api.accesscontrol.AccessControlPermission} to remove table. */
   public static final String DELETE_TABLE = "DeleteTable";
 }
 
@@ -948,13 +925,12 @@ Also note that the implementation does not follow the canonical +RESTFUL+ approa
 .TablemanagementRestServiceImpl.java
 [source,java]
 ----
-package io.oasp.gastronomy.restaurant.tablemanagement.service.impl.rest;
 
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.Table;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.Tablemanagement;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to.TableEto;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcFindTable;
-import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.usecase.UcManageTable;
+import com.devonfw.application.mtsj.bookingmanagement.common.api.Table;
+// import io.oasp.gastronomy.restaurant.tablemanagement.logic.api.Tablemanagement;
+import com.devonfw.application.mtsj.bookingmanagement.logic.api.to.TableEto;
+import com.devonfw.application.mtsj.general.logic.api.usecase.UcFindTable;
+import com.devonfw.application.mtsj.bookingmanagement.logic.api.usecase.UcManageTable;
 
 import java.util.List;
 
@@ -1139,8 +1115,6 @@ In the example, we use the function +getBeanMapper()+. This function provides us
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype;
-
 /**
  * This enum identifies the entity, on which the sorting should be executed.
  *
@@ -1203,10 +1177,8 @@ public enum TableSortByHitEntry {
 [source,java]
 ----
 
-package io.oasp.gastronomy.restaurant.tablemanagement.logic.api.to;
-
-import io.oasp.gastronomy.restaurant.general.common.api.datatype.OrderBy;
-import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableSortByHitEntry;
+// import io.oasp.gastronomy.restaurant.general.common.api.datatype.OrderBy;
+// import io.oasp.gastronomy.restaurant.tablemanagement.common.api.datatype.TableSortByHitEntry;
 
 /**
  * Table sortBy class

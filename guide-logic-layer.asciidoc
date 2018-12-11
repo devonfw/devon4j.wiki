@@ -91,19 +91,19 @@ The implementation of the use case typically needs access to the persistent data
 Within a use-case implementation, entities are mapped via a +BeanMapper+ to link:guide-dataaccess-layer#entity[persistent entities]. Let's take a quick look at some of the Ordermanagement methods: 
 [source,java]
 ----
-package io.oasp.application.mtsj.ordermanagement.logic.impl;
 
 @Named
 @Transactional
 public class OrdermanagementImpl extends AbstractComponentFacade implements Ordermanagement {
 
   @Inject
-  private OrderDao orderDao;
+  private OrderRepository orderRepository;
 
   @Override
   public OrderCto findOrder(Long id) {
 
-    OrderEntity entity = getOrderDao().findOne(id);
+    LOG.debug("Get Order with id {} from database.", id);
+    OrderEntity entity = this.orderRepository.find(id);
     OrderCto cto = new OrderCto();
     cto.setBooking(getBeanMapper().map(entity.getBooking(), BookingEto.class));
     cto.setHost(getBeanMapper().map(entity.getHost(), BookingEto.class));
@@ -112,19 +112,9 @@ public class OrdermanagementImpl extends AbstractComponentFacade implements Orde
     cto.setInvitedGuest(getBeanMapper().map(entity.getInvitedGuest(), InvitedGuestEto.class));
     return cto;
   }
-
 ----
 
-As you can see, provided entities are mapped to corresponding business objects (here +BookingEto.class+). These business objects are simple POJOs (Plain Old Java Objects) and stored in: +
-+<package-name-prefix>.<domain>.<application-name>.<component>.api+. +
-The mapping process of these entities and the declaration of the +AbstractLayerImpl+ class are described xref:passing-parameters-among-components[here]. For every business object there has to be a mapping entry in the +config/app/common/dozer-mapping.xml+ file. For example, the mapping entry of a +BookingEto+ to a +Booking+ looks like this:
-[source,html]
-----
-  <mapping>
-    <class-a>io.oasp.gastronomy.restaurant.tablemanagement.logic.api.TableEto</class-a>
-    <class-b>io.oasp.gastronomy.restaurant.tablemanagement.persistence.api.entity.Table</class-b>
-  </mapping>
-----
+As you can see, provided entities are mapped to corresponding business objects (e.g. `BookingEto.class`). Further details about this can be found in link:guide-beanmapping[bean-mapping].
 
 Below, a class diagram illustrating the pattern is shown (here: the ``StaffManagement`` business component):
 
@@ -134,12 +124,12 @@ As the picture above illustrates, the necessary link:guide-dataaccess-layer#data
 
  
 == Passing Parameters Among Components
-link:guide-dataaccess-layer#entity[Entities] have to be detached for the reasons of data sovereignty, if entities are passed among components or link:architecture#technical-architecture[layers] (to service layer). For further details see link:guide-beanmapping[Bean-Mapping]. Therefore we are using link:guide-transferobject[transfer-objects] (TO) with the same attributes as the entity that is persisted. The packages are: +
+link:guide-dataaccess-layer#entity[Entities] shall not be passed to the outside of the link:guide-dataaccess-layer[dataaccess layer] for the reasons of data sovereignty. Therefore we are using link:guide-transferobject[transfer-objects] (TO) with the same attributes as the persistence entity. The packages are: +
 
 [cols="1,3"]
 |===
-|Persistence Entities| <package-name-prefix>.<domain>.<application-name>.<component>.persistence.api.entity 
-|Transfer Objects(TOs)| <package-name-prefix>.<domain>.<application-name>.<component>.logic.api
+|Persistence Entities| «rootpackage».«application».«component».dataaccess.api.entity 
+|Transfer Objects(TOs)| «rootpackage».«application».«component».logic.api
 |===
 
 This mapping is a simple copy process. So changes out of the scope of the owning component to any TO do not directly affect the persistent entity.

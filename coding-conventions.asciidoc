@@ -28,7 +28,7 @@ E.g. in our example application we find the Spring Data repositories for the `or
 [options="header"]
 |=============================================
 |*Segment*      | *Description* | *Example*
-|«rootpackage»|Is the basic Java Package name-space of the organization or IT project owning the code following common Java Package conventions. Consists of multiple segments corresponding to the Internet domain of the organization. |`com.devonfw.gastronomy`
+|«rootpackage»|Is the basic Java Package name-space of the organization or IT project owning the code following common Java Package conventions. Consists of multiple segments corresponding to the Internet domain of the organization. |`com.devonfw.application.mtsj`
 | «application» | The name of the application build in this project. | `devonfw`
 | «component» | The (business) component the code belongs to. It is defined by the business architecture and uses terms from the business domain. Use the implicit component `general` for code not belonging to a specific component (foundation code).| `salesmanagement`
 | «layer» | The name of the technical layer (See link:architecture[technical architecture]) which is one of the predefined layers (`dataaccess`, `logic`, `service`, `batch`, `gui`, `client`) or `common` for code not assigned to a technical layer (datatypes, cross-cutting concerns). | `dataaccess`
