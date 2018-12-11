@@ -18,10 +18,10 @@ public UserEto mapUser(UserEntity source) {
 }
 ----
 
-Therefore we are using a +BeanMapper+ for this purpose that makes our lives a lot easier.
+Therefore we are using a `BeanMapper` for this purpose that makes our lives a lot easier.
 
 == Bean-Mapper Dependency
-To get access to the +BeanMapper+ we use this dependency in our POM:
+To get access to the `BeanMapper` we use this dependency in our POM:
 
 [source,xml]
 ----
@@ -32,7 +32,7 @@ To get access to the +BeanMapper+ we use this dependency in our POM:
 ----
 //Replaced old example with a new one that exists
 == Bean-Mapper Usage
-Then we can get the +BeanMapper+ via link:guide-dependency-injection[dependency-injection] what we typically already provide by an abstract base class (e.g. +AbstractUc+). Now we can solve our problem very easy:
+Then we can get the `BeanMapper` via link:guide-dependency-injection[dependency-injection] what we typically already provide by an abstract base class (e.g. `AbstractUc`). Now we can solve our problem very easy:
 
 [source,java]
 ----
@@ -44,4 +44,4 @@ return getBeanMapper().map(resultEntity, UserEto.class);
 
 There is also additional support for mapping entire collections.
 
-Dozer has been configured as Spring bean in the file +src/main/resources/config/app/common/beans-dozer.xml+.
+Dozer has been configured as Spring bean in the file `src/main/resources/config/app/common/beans-dozer.xml`.
