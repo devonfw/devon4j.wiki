@@ -5,9 +5,9 @@ toc::[]
 
 == Running the archetype
 
-In order to create a new application you must use the archetype provided by devonfw4j which uses the maven archetype functionality.
+In order to create a new application you must use the archetype provided by devon4j which uses the maven archetype functionality.
 
-To use the archetype provided by devonfw4j you can choose between 2 alternatives, create it from command line or, in more visual manner, within eclipse.
+To use the archetype provided by devon4j you can choose between 2 alternatives, create it from command line or, in more visual manner, within eclipse.
 
 
 === From command Line
@@ -35,7 +35,7 @@ Further providing additional properties (using `-D` parameter) you can customize
 To create a new application, you should have installed devonfw IDE. After that, you should follow this Eclipse steps to create your application:
 
 * Create a new Maven Project.
-* Choose the oas4j-template-server archetype, just like the image.
+* Choose the devon4j-template-server archetype, just like the image.
 
 image::images/Start-a-new-application/new_maven_project_version.PNG[scaledwidth="80%",align="center"]
 
