@@ -15,12 +15,12 @@ You need to add (at least one of) these dependencies to your application:
 --------
 <!-- Starter for consuming REST services -->
 <dependency>
-  <groupId>com.devonfw.java.modules</groupId>
+  <groupId>com.devonfw.java.starters</groupId>
   <artifactId>devon4j-starter-cxf-client-rest</artifactId>
 </dependency>
 <!-- Starter for consuming SOAP services -->
 <dependency>
-  <groupId>com.devonfw.java.modules</groupId>
+  <groupId>com.devonfw.java.starters</groupId>
   <artifactId>devon4j-starter-cxf-client-ws</artifactId>
 </dependency>
 --------
