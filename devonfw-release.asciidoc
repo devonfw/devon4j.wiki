@@ -5,7 +5,7 @@ toc::[]
 
 This page documents how to create and publish a release of devon4j.
 
-For each release there is a https://github.com/devonfw/devon4j/milestones[milestone] that contains an issue for creating the release itself (the github issue of that issue is referred as +«issue»+). The release version is referred as «x.y.z».
+For each release there is a https://github.com/devonfw/devon4j/milestones[milestone] that contains an issue for creating the release itself (the github issue of that issue is referred as `«issue»`). The release version is referred as «x.y.z».
 
 == Releasing the code
 To release the code follow these steps.
@@ -26,7 +26,7 @@ git checkout -b develop-«x.y» origin/develop-«x.y»
 git pull
 +
 * Ensure that the result is what you want to release (`mvn clean install`).
-* Bump the release version by removing the `-SNAPSHOT` from `devon4j.version` property in top-level +pom.xml+.
+* Bump the release version by removing the `-SNAPSHOT` from `devon4j.version` property in top-level `pom.xml`.
 * Create an annotated tag for your release:
 +
 [source,bash]
@@ -126,12 +126,12 @@ If you face the error below, contact one of the people who have access to the re
 ====
 image::images/release/ossrh_publish_error_forbidden.png[,width="950", link="images/release/ossrh_publish_error_forbidden.png"]
 * Open https://oss.sonatype.org/[OSSRH], login and open staging repositories.
-* Find your deployment repository as +comdevonfw-NNNN+ and check its +Content+.
-* Then click on +Close+ to close the repository and wait a minute.
+* Find your deployment repository as `comdevonfw-NNNN` and check its `Content`.
+* Then click on `Close` to close the repository and wait a minute.
 * Refresh the repository and copy the URL.
 * Create a vote for the release and paste the URL of the staging repository.
-* After the vote has passed with success go back to OSSRH and and click on +Release+ to publish the release and stage to maven central.
-* Edit the top-level +pom.xml+ and change +devon4j.version+ property to the next planned release version including the +-SNAPSHOT+ suffix.
+* After the vote has passed with success go back to OSSRH and and click on `Release` to publish the release and stage to maven central.
+* Edit the top-level `pom.xml` and change `devon4j.version` property to the next planned release version including the `-SNAPSHOT` suffix.
 * Commit and push the changes:
 +
 [source,bash]
@@ -177,17 +177,44 @@ git pull source
 [source,bash]
 git push origin
 +
-* In case you have rejected changes or merged content, you also need to integrate these changes back into the community wiki.
-* Build the documentation PDF from the cloned wiki repository via
+* Edit the `pom.xml` and change `version` to bump it to the release version (remove the `-SNAPSHOT` suffix).
+* Commit the changes:
++
+[source,bash]
+git commit -m "#«issue»: bumped release version «x.y.z»"
+* Create an annotated tag for your release:
++
+[source,bash]
+git tag -a release/x.y.z -m "#«issue»: tagged «x.y.z»"
++
+* Build and deploy the documentation PDF from the cloned wiki repository via
 +
 [source,bash]
 mvn clean deploy -P oss
 +
-* Create a new folder for your version in your checkout of https://github.com/devonfw/devonfw.github.io/tree/master/devon4j[devonfw.github.io/devon4j] (as +«x.y.z»+).
-* Copy the just generated +devon4j-doc.pdf+ into the new release version folder.
-* Copy the +index.html+ from the previous release to the new release version folder.
-* Edit the new copy of +index.html+ and replace all occurrences of the version to the new release as well as the release date.
-* Generate the maven site from the +devon4j+ release checkout (see xref:releasing-the-core[code release]):
+* Open https://oss.sonatype.org/[OSSRH], login and open staging repositories.
+* Find your deployment repository as `comdevonfw-NNNN` and check its `Content`
+* Only proceed if the PDF is sane (otherwise check what failed and restart)
+* Then click on `Close` to close the repository and wait a minute.
+* Refresh the repository.
+* Click on `Release` to publish the release and stage to maven central.
+* Edit the top-level `pom.xml` and change `version` property to the next planned release version including the `-SNAPSHOT` suffix.
+* Commit and push the changes:
++
+[source,bash]
+git commit -m "#«issue»: open next snapshot version"
+git push --tags
++
+* Also push the changes back to the community wiki:
++
+[source,bash]
+git push source master
++
+* Create a new folder for your version in your checkout of https://github.com/devonfw/devonfw.github.io/tree/master/devon4j[devonfw.github.io/devon4j] (as `«x.y.z»`).
+* Copy the just generated `devon4j-doc.pdf` into the new release version folder.
+* Copy the `index.html` from the previous release to the new release version folder.
+* Edit the new copy of `index.html` and replace all occurrences of the version to the new release as well as the release date.
+* Generate the maven site from the `devon4j` release checkout (see xref:releasing-the-core[code release]):
 +
 [source,bash]
 mvn site

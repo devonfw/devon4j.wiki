@@ -3,10 +3,10 @@ toc::[]
 
 = Service Layer
 
-The service layer is responsible to expose functionality of the link:guide-logic-layer[logical layer] to external consumers over a network via xref:protocol[technical protocols].
+The service layer is responsible for exposing functionality made available by the link:guide-logic-layer[logical layer] to external consumers over a network via xref:protocol[technical protocols].
 
 == Types of Services
-If you want to create a service please distinguish the following types of services:
+We distinguish between the following types of services:
 
 * *External Services* +
 are used for communication between different companies, vendors, or partners.
@@ -33,11 +33,11 @@ The choices for technology and protocols will depend on the type of service. The
 == Versioning
 For services consumed by other applications we use versioning to prevent incompatibilities between applications when deploying updates. This is done by the following conventions:
 
-* We define a version number and prefix it with `v' (e.g. `v1`).
+* We define a version number and prefix it with `v` (e.g. `v1`).
 * If we support previous versions we use that version numbers as part of the Java package defining the service API (e.g. `com.foo.application.component.service.api.v1`)
 * We use the version number as part of the service name in the remote URL (e.g. `https://application.foo.com/services/rest/component/v1/resource`)
-* Whenever we need to change the API of a service in an incompatible, we create an isolated version of the service and increment the version (e.g. `v2`) . In the implementation of different version of the same service, we can place compatibility code and delegate to the same unversioned use-case of the logic layer whenever possible.
-* For maintenance and simplicity we avoid keeping more than one previous version.
+* Whenever breaking changes are made to the API, create a separate version of the service and increment the version (e.g. `v1` -> `v2`) . The implementations of the different versions of the service contain compatibility code and delegate to the same unversioned use-case of the logic layer whenever possible.
+* For maintenance and simplicity, avoid keeping more than one previous version.
 
 == Interoperability
 For services that are consumed by clients with different technology, _interoperability_ is required. This is addressed by selecting the right protocol, following protocol-specific best practices and following our considerations especially _simplicity_.
@@ -47,7 +47,7 @@ The term _service_ is quite generic and therefore easily misunderstood. It is a 
 
 * *self-contained* +
 The entire API of the service shall be self-contained and have no dependencies on other parts of the application (other services, implementations, etc.).
-* *idem-potent* +
+* *idempotence* +
 E.g. creation of the same master-data entity has no effect (no error)
 * *loosely coupled* +
 Service consumers have minimum knowledge and dependencies on the service provider.

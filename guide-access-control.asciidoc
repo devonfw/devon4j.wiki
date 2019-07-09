@@ -74,6 +74,11 @@ If we are talking about authentication we have to distinguish two forms of princ
 
 While e.g. a Kerberos/SPNEGO Single-Sign-On makes sense for human users it is pointless for authenticating autonomous systems. So always keep this in mind when you design your authentication mechanisms and separate access for human users from access for systems.
 
+=== Mixed Authentication
+
+In rare cases you might need to mix multiple authentication mechanisms (form based, basic-auth, SAMLv2, OAuth, etc.) within the same app (for different URLs). For KISS this should be avoided where possible. However, when needed, you can find a solution  
+https://docs.spring.io/spring-security/site/docs/current/reference/htmlsingle/#multiple-httpsecurity[here]. 
+
 == Authorization
 
 **Definition:**
@@ -135,19 +140,19 @@ So as an example `shop.FindProduct` will reflect the permission to search and re
 The devonfw provides a ready to use module `devon4j-security` that is based on http://projects.spring.io/spring-security/[spring-security] and makes your life a lot easier.
 
 .devon4j Security Model
-image::images/Security-AccessControl.png["access-control", width="450", link="images/Security-AccessControl.png"]
+image::images/Security-AccessControl.png["access-control",scaledwidth="80%",align="center",link="images/Security-AccessControl.png"]
 
 The diagram shows the model of `devon4j-security` that separates two different aspects:
 
 * The _Indentity- and Access-Management_ is provided by according products and typically already available in the enterprise landscape (e.g. an active directory). It provides a hierarchy of _primary access control objects_ (roles and groups) of a user. An administrator can grant and revoke permissions (indirectly) via this way.
-* The application security defines a hierarchy of _secondary access control objects_ (groups and permissions). This is done by configuration owned by the application (see following section). The "API" is defined by the IDs public access control objects (groups) that may be referenced from the _Indentity- and Access-Management_.
+* The application security defines a hierarchy of _secondary access control objects_ (groups and permissions). This is done by configuration owned by the application (see following section). The "API" is defined by the IDs of the primary access control objects that will be referenced from the _Indentity- and Access-Management_.
 
-==== Access Control Config
+=== Access Control Config
 In your application simply extend `AccessControlConfig` to configure your access control objects as code and reference it from your use-cases. An example config may look like this:
 [source,java]
 ----
 @Named
-public class MyAccessControlConfig extends AccessControlConfig {
+public class ApplicationAccessControlConfig extends AccessControlConfig {
 
   public static final String APP_ID = "MyApp";
 
@@ -171,7 +176,7 @@ public class MyAccessControlConfig extends AccessControlConfig {
 
   public static final String GROUP_ADMIN = PREFIX + "Admin";
 
-  public MyAccessControlConfig() {
+  public ApplicationAccessControlConfig() {
 
     super();
     AccessControlGroup readMasterData = group(GROUP_READ_MASTER_DATA, PERMISSION_FIND_OFFER, PERMISSION_FIND_PRODUCT);
@@ -181,6 +186,7 @@ public class MyAccessControlConfig extends AccessControlConfig {
 }
 ----
 
+=== Configuration on Java Method level
 In your use-case you can now reference a permission like this:
 [source,java]
 ----
@@ -188,151 +194,14 @@ In your use-case you can now reference a permission like this:
 public class UcSafeOfferImpl extends ApplicationUc implements UcSafeOffer {
 
   @Override
-  @RolesAllowed(MyAccessControlConfig.PERMISSION_SAVE_OFFER)
+  @RolesAllowed(ApplicationAccessControlConfig.PERMISSION_SAVE_OFFER)
   public OfferEto save(OfferEto offer) { ... }
   ...
 }
 ----
 
-==== Access Control Schema (deprecated)
-
-The `devon4j-security` module provides a simple and efficient way to define permissions and roles. The file `access-control-schema.xml` is used to define the mapping from groups to permissions (see https://github.com/devonfw/my-thai-star/blob/develop/java/mtsj/core/src/main/resources/config/app/security/access-control-schema.xml[example from sample app]). The general terms discussed above can be mapped to the implementation as follows:
-
-.General security terms related to devon4j access control schema
-[options="header", cols="15%,15%,70%"]
-|=======================
-|*Term*|*devon4j-security implementation*|*Comment*
-|Permission|`AccessControlPermission`|
-|Group|`AccessControlGroup`|When considering different levels of groups of different meanings, declare `type` attribute, e.g. as "group".
-|Role|`AccessControlGroup`|With `type="role"`.
-|Access Control|`AccessControl`| Super type that represents a tree of `AccessControlGroups` and `AccessControlPermissions`. If a principal "has" a `AccessControl` he also "has" all `AccessControls` with according permissions in the spanned sub-tree.
-|=======================
-//The current schema is just empty -keep it as an example?-
-//MyThaiStar\java\mtsj\core\src\main\resources\config\app\security\access-control-schema.xml
-.Example access-control-schema.xml
-[source,xml]
-----
-<?xml version="1.0" encoding="UTF-8"?>
-<access-control-schema>
-  <group id="ReadMasterData" type="group">
-    <permissions>
-      <permission id="OfferManagement_GetOffer"/>
-      <permission id="OfferManagement_GetProduct"/>
-      <permission id="TableManagement_GetTable"/>
-      <permission id="StaffManagement_GetStaffMember"/>
-    </permissions>
-  </group>
-
-  <group id="Waiter" type="role">
-    <inherits>
-      <group-ref>Barkeeper</group-ref>
-    </inherits>
-    <permissions>
-      <permission id="TableManagement_ChangeTable"/>
-    </permissions>
-  </group>
-  ...
-</access-control-schema>
-----
-
-This example `access-control-schema.xml` declares
-
-* a group named `ReadMasterData`, which grants four different permissions, e.g., `OfferManagement_GetOffer`
-* a group named `Waiter`, which
-** also grants all permissions from the group `Barkeeper`
-** in addition grants the permission `TableManagement_ChangeTable`
-** is marked to be a `role` for further application needs.
-
-The devon4j-security module automatically validates the schema configuration and will throw an exception if invalid.
-
-Unfortunately, Spring Security does not provide differentiated interfaces for authentication and authorization. Thus we have to provide an `AuthenticationProvider`, which is provided from Spring Security as an interface for authentication and authorization simultaneously.
-To integrate the devon4j-security provided access control schema, you can simply inherit your own implementation from the devon4j-security provided abstract class `AbstractAccessControlBasedAuthenticationProvider` and register your `ApplicationAuthenticationProvider` as an `AuthenticationManager`. Doing so, you also have to declare the two Beans `AccessControlProvider` and `AccessControlSchemaProvider` as listed below, which are precondition for the `AbstractAccessControlBasedAuthenticationProvider`.
-
-.Example integration of devon4j-security access control schema
-[source,xml]
-----
-<bean id="AuthenticationManager" class="org.springframework.security.authentication.ProviderManager">
-    <constructor-arg>
-      <list>
-        <ref bean="ApplicationAuthenticationProvider"/>
-      </list>
-    </constructor-arg>
-</bean>
-  
-<bean id="AccessControlProvider" class="com.devonfw.module.security.common.base.accesscontrol.AccessControlProviderImpl"/>
-<bean id="AccessControlSchemaProvider" class="com.devonfw.module.security.common.base.accesscontrol.AccessControlSchemaProviderImpl"/>
-----
-
-==== Configuration on URL level
-
-The authorization (in terms of Spring security "access management") can be enabled seperately for different url patterns, the request will be matched against. The order of these url patterns is essential as the first matching pattern will declare the access restriction for the incoming request (see access attribute). Here an example:
-
-.Extensive example of authorization on URL level
-[source,xml]
-----
-<bean id="FilterSecurityInterceptor" class="org.springframework.security.web.access.intercept.FilterSecurityInterceptor">
-    <property name="authenticationManager" ref="AuthenticationManager"/>
-    <property name="accessDecisionManager" ref="FilterAccessDecisionManager"/>
-    <property name="securityMetadataSource">
-      <security:filter-security-metadata-source use-expressions="true">
-        <security:intercept-url pattern="/" access="isAnonymous()"/>
-        <security:intercept-url pattern="/index.jsp" access="isAnonymous()"/>
-        <security:intercept-url pattern="/security/login*" access="isAnonymous()"/>
-        <security:intercept-url pattern="/j_spring_security_login*" access="isAnonymous()"/>
-        <security:intercept-url pattern="/j_spring_security_logout*" access="isAnonymous()"/>
-        <security:intercept-url pattern="/services/rest/security/currentuser/" access="isAnonymous() or isAuthenticated()"/>
-        <security:intercept-url pattern="/**" access="isAuthenticated()"/>
-      </security:filter-security-metadata-source>
-    </property>
-</bean>
-  
-<bean id="FilterAccessDecisionManager" class="org.springframework.security.access.vote.UnanimousBased">
-    <constructor-arg>
-      <list>
-        <bean class="org.springframework.security.web.access.expression.WebExpressionVoter"/>
-      </list>
-    </constructor-arg>
-</bean>
-----
-
-==== Configuration on Java Method level
-As state of the art devon4j will focus on role-based authorization to cope with authorization for executing use case of an application. 
-We will use the JSR250 annotations, mainly `@RolesAllowed`, for authorizing method calls against the permissions defined in the annotation body. This has to be done for each use-case method in logic layer. Here is an example:
-//Changed example -still need to adjust the text
-[source,java]
-----
-public class OrdermanagementImpl extends AbstractComponentFacade implements Ordermanagement {
-
-  @RolesAllowed(Roles.WAITER)
-  public PaginatedListTo<OrderCto> findOrdersByPost(OrderSearchCriteriaTo criteria) {
-
-    return findOrderCtos(criteria);
-  }
-}
-----
-Now this method can only be called if a user is logged-in that has the permission `FIND_TABLE`.
-
-//////////////////////////////////////////
-JH: IMHO too much options causing confusion. When necessary one can still study the spring-sec documentation.
-The jsr250 has to be enabled using the similarly named attribute of global-method-security.
-Custom authorization managers could be registered using the access-decision-manager-ref in the global-method-security. Here an example:
-
-.Extensive example of authorization using jsr250
-[source,xml]
-----
-<security:global-method-security pre-post-annotations="enabled" secured-annotations="enabled"
-    jsr250-annotations="enabled" access-decision-manager-ref="MethodAccessDecisionManager">
-</security:global-method-security>
-
-<bean id="MethodAccessDecisionManager" class="org.springframework.security.access.vote.UnanimousBased">
-    <constructor-arg>
-      <list>
-        <bean class="org.springframework.security.access.annotation.Jsr250Voter"/>
-      </list>
-    </constructor-arg>
-</bean>
-----
-//////////////////////////////////////////
-
-==== Check Data-based Permissions
+=== Check Data-Permissions
 See link:guide-data-permission[data permissions]
+
+=== Access Control Schema (deprecated)
+The `access-control-schema.xml` approach is deprecated. The documentation can still be found in link:guide-access-control-schema[access control schema].

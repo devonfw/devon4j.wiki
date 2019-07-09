@@ -37,6 +37,99 @@ E.g. in our example application we find the Spring Data repositories for the `or
 |=============================================
 Please note that for library modules where we use `com.devonfw.module` as `«basepackage»` and the name of the module as `«component»`. E.g. the API of our `beanmapping` module can be found in the package `com.devonfw.module.beanmapping.common.api`.
 
+== Architecture Mapping
+
+We combine the above naming and packaging conventions to map the entire architecture to the code.
+This also allows tools such as https://github.com/devonfw/tools-cobigen[CobiGen] or https://github.com/devonfw/sonar-devon-plugin/[sonar-devon-plugin] to "understand" the code.
+Also this helps developers going from one devon4j project to the next to quickly understand the code-base.
+If every developer knows where to find what, the project gets more efficient.
+A long time ago maven standardized the project structure with `src/main/java`, etc. and turned chaos into structure.
+With devonfw we experienced the same for the codebase (what is inside `src/main/java`).
+
+.Architecture mapped to code
+[subs=+macros]
+----
+«rootpackage».«application»
+├──.link:guide-component#business-component[«component»]
+|  ├──.common
+|  |  ├──.api[.«detail»]
+|  |  |  ├──.link:guide-datatype[datatype]
+|  |  |  |  └──.link:guide-datatype[«Datatype»]
+|  |  |  └──.link:guide-transferobject#bo[«BusinessObject»]
+|  |  └──.impl[.«detail»]
+|  |     ├──.link:guide-json#custom-mapping[«Datatype»JsonSerializer]
+|  |     └──.link:guide-json#custom-mapping[«Datatype»JsonDeserializer]
+|  ├──.link:guide-dataaccess-layer[dataaccess]
+|  |  ├──.api[.«detail»]
+|  |  |  ├──.link:guide-repository[repo]
+|  |  |  |  └──.link:guide-repository#repository[«BusinessObject»Repository]
+|  |  |  ├──.link:guide-dao[dao] (alternative to repo)
+|  |  |  |  └──.link:guide-dao#data-access-object[«BusinessObject»Dao] (alternative to Repository)
+|  |  |  └──.link:guide-jpa#entity[«BusinessObject»Entity]
+|  |  └──.impl[.«detail»]
+|  |     ├──.link:guide-dao[dao] (alternative to repo)
+|  |     |  └──.link:guide-dao#data-access-object[«BusinessObject»DaoImpl] (alternative to Repository)
+|  |     └──.link:guide-jpa#entities-and-datatypes[«Datatype»AttributeConverter]
+|  ├──.link:guide-logic-layer[logic]
+|  |  ├──.api
+|  |  |  ├──.[«detail».]link:guide-transferobject[to]
+|  |  |  |   ├──.link:guide-transferobject#to[«MyCustom»«To]
+|  |  |  |   ├──.link:guide-jpa#embeddable[«DataStructure»Embeddable]
+|  |  |  |   ├──.link:guide-transferobject#eto[«BusinessObject»Eto]
+|  |  |  |   └──.link:guide-transferobject#cto[«BusinessObject»«Subset»Cto]
+|  |  |  ├──.[«detail».]link:guide-usecase[usecase]
+|  |  |  |   ├──.link:guide-usecase#find[UcFind«BusinessObject»]
+|  |  |  |   ├──.link:guide-usecase#manage[UcManage«BusinessObject»]
+|  |  |  |   └──.link:guide-usecase#custom[Uc«Operation»«BusinessObject»]
+|  |  |  └──.link:guide-logic-layer#component[«Component»]
+|  |  ├──.base
+|  |  |  └──.[«detail».]link:guide-usecase[usecase]
+|  |  |     └──.link:guide-usecase[Abstract«BusinessObject»Uc]
+|  |  └──.impl
+|  |     ├──.[«detail».]link:guide-usecase[usecase]
+|  |     |   ├──.link:guide-usecase#find[UcFind«BusinessObject»Impl]
+|  |     |   ├──.link:guide-usecase#manage[UcManage«BusinessObject»Impl]
+|  |     |   └──.link:guide-usecase#custom[Uc«Operation»«BusinessObject»Impl]
+|  |     └──.link:guide-logic-layer#component[«Component»Impl]
+|  └──.link:guide-service-layer[service]
+|     ├──.api[.«detail»]
+|     |  ├──.link:guide-rest[rest]
+|     |  |  └──.link:guide-rest#rest-service-api[«Component»RestService]
+|     |  └──.link:guide-soap[ws]
+|     |     └──.link:guide-soap#web-service-api[«Component»WebService]
+|     └──.impl[.«detail»]
+|        ├──.link:guide-jms[jms]
+|        |  └──.link:guide-jms#jms-listener[«BusinessObject»JmsListener]
+|        ├──.link:guide-rest[rest]
+|        |  └──.link:guide-rest#rest-service-implementation[«Component»RestServiceImpl]
+|        └──.link:guide-soap[ws]
+|           └──.link:guide-soap#web-service-implementation[«Component»WebServiceImpl]
+├──.link:guide-component#general-component[general]
+│  ├──.common
+│  |  ├──.api
+|  |  |  ├──.to
+|  |  |  |  ├──.AbstractSearchCriteriaTo
+|  |  |  └──.ApplicationEntity
+│  |  ├──.base
+|  |  |  └──.AbstractBeanMapperSupport
+│  |  └──.impl
+│  |     ├──.config
+│  |     |  └──.ApplicationObjectMapperFactory
+│  |     └──.security
+│  |        └──.ApplicationWebSecurityConfig
+│  ├──.dataaccess
+│  |  └──.api
+|  |     └──.ApplicationPersistenceEntity
+│  ├──.logic
+│  |  └──.base
+|  |     ├──.AbstractComponentFacade
+|  |     ├──.AbstractLogic
+|  |     └──.AbstractUc
+|  └──.service
+|     └──...
+└──.SpringBootApp
+----
+
 == Code Tasks
 Code spots that need some rework can be marked with the following tasks tags. These are already properly pre-configured in your development environment for auto completion and to view tasks you are responsible for. It is important to keep the number of code tasks low. Therefore every member of the team should be responsible for the overall code quality. So if you change a piece of code and hit a code task that you can resolve in a reliable way do this as part of your change and remove the according tag.
 
@@ -215,7 +308,7 @@ Encoding (esp. Unicode with combining characters and surrogates) is a complex to
 * When you have explicitly decide for an encoding always prefer Unicode (UTF-8 or better). This especially impacts your databases and has to be defined upfront as it typically can not be changed (easily) afterwards.
 * Do not cast from `byte` to `char` (Unicode characters can be composed of multiple bytes, such cast may only work for ASCII characters)
 * Never convert the case of a String using the default locale (esp. when writing generic code like in devonfw). E.g. if you do `"HI".toLowerCase()` and your system locale is Turkish, then the output will be "hı" instead of "hi" what can lead to wrong assumptions and serious problems. If you want to do a "universal" case conversion always use explicitly an according western locale (e.g. `toLowerCase(Locale.US)`). Consider using a library (https://github.com/m-m-m/util/blob/master/core/src/main/java/net/sf/mmm/util/lang/api/BasicHelper.java) or create your own little static utility for that in your project.
-* Write your code independent form the default encoding (system property `file.encoding`) - this will most likely differ in JUnit from production environment
+* Write your code independent from the default encoding (system property `file.encoding`) - this will most likely differ in JUnit from production environment
 ** Always provide an encoding when you create a `String` from `byte[]`: `new String(bytes, encoding)`
 ** Always provide an encoding when you create a `Reader` or `Writer` : `new InputStreamReader(inStream, encoding)` 
 

@@ -5,16 +5,19 @@
   <parent>
     <groupId>com.devonfw.tools</groupId>
     <artifactId>devon-docgen</artifactId>
-    <version>2.0.0</version>
+    <version>3.1.0</version>
   </parent>
   <groupId>com.devonfw.java.doc</groupId>
   <artifactId>devon4j-doc</artifactId>
-  <version>3.0.0-SNAPSHOT</version>
+  <version>${revision}${changelist}</version>
   <packaging>pom</packaging>
   <name>The devon4j documentation that gives detailed guidance for the Java stack of devonfw.</name>
+  <description>The devon4j documentation that gives detailed guidance for the Java stack of devonfw.</description>
 
   <properties>
     <docgen.wiki.page>devon4j-doc</docgen.wiki.page>
+    <revision>dev</revision>
+    <changelist>-SNAPSHOT</changelist>
   </properties>
 
   <!-- run "mvn package" and get the PDF result in target/generated-docs/*.pdf -->

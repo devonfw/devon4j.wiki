@@ -107,7 +107,7 @@ There are many discussions about the right level of integration for test automat
 The following picture shows a simplified view of an application based on the link:architecture#technical-architecture[devonfw reference architecture]. We define four integration levels that are explained in detail below. 
 The boxes in the picture contain parenthesized numbers. These numbers depict the lowest integration level, a box belongs to. Higher integration levels also contain all boxes of lower integration levels. When writing tests for a given integration level, related boxes with a lower integration level must be replaced by test xref:test-doubles[doubles] or drivers.
 
-image::images/integration-levels.png[Integration Levels, width="450"]
+image::images/integration-levels.png["Integration Levels",scaledwidth="80%",align="center"]
 
 The main difference between the integration levels is the amount of infrastructure needed to test them. The more infrastructure you need, the more bugs you will find, but the more instable and the slower your tests will be. So each project has to make a trade-off between pros and contras of including much infrastructure in tests and has to select the integration levels that fit best to the project. 
 
@@ -178,7 +178,7 @@ This test will start the entire spring-context of your app (`MySpringBootApp`). 
 When you are testing use-cases your link:guide-access-control#configuration-on-java-method-level[authorization] will also be in place. Therefore, you have to simulate a logon in advance what is done via the `login` method in the above example.  The test-infrastructure will automatically do a `logout` for you after each test method in `doTearDown`.
 
 === Level 3 Subsystem Test
-A _subsystem test_ runs against the external interfaces (e.g. HTTP service) of the integrated subsystem. Subsystem tests of the client subsystem are described in the link:[devon4ng-Wiki]. In devon4j the server (JEE application) is the subsystem under test. The tests act as a client (e.g. service consumer) and the server has to be integrated and started in a container.
+A _subsystem test_ runs against the external interfaces (e.g. HTTP service) of the integrated subsystem. Subsystem tests of the client subsystem are described in the https://github.com/devonfw/devon4ng/blob/master/documentation/guide-testing[devon4ng testing guide]. In devon4j the server (JEE application) is the subsystem under test. The tests act as a client (e.g. service consumer) and the server has to be integrated and started in a container.
 
 With devon4j and spring you can write a subsystem-test as easy as illustrated in the following example:
 [source,java]

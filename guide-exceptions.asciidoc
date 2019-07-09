@@ -21,7 +21,6 @@ For exceptions we follow these principles:
 All this is offered by http://m-m-m.sourceforge.net/apidocs/net/sf/mmm/util/exception/api/package-summary.html#documentation[mmm-util-core] that we propose as solution.
 
 == Exception Example
-com.devonfw.application.mtsj.ordermanagement.common.api.exception
 Here is an exception class from our sample application:
 
 [source,java]
@@ -56,7 +55,6 @@ public class IllegalEntityStateException extends ApplicationBusinessException {
 --------
 
 The message templates are defined in the interface +NlsBundleRestaurantRoot+ as following:
-com.devonfw.application.mtsj.ordermanagement.common.api
 [source,java]
 --------
 public interface NlsBundleApplicationRoot extends NlsBundle {
@@ -89,3 +87,15 @@ For catching and handling exceptions we follow these rules:
 ** convert the error to a result appropriable for the client and secure for https://www.owasp.org/index.php/Top_10_2013-A6-Sensitive_Data_Exposure[Sensitive Data Exposure]. Especially for security exceptions only a generic security error code or message may be revealed but the details shall only be logged but *not* be exposed to the client. All _internal exceptions_ are converted to a generic error with a message like:
 +
 > An unexpected technical error has occurred. We apologize any inconvenience. Please try again later.
+
+== Common Errors
+The following errors may occur in any devon application:
+
+.Common Exceptions
+[options="header"]
+|====
+|*Code*|*Message*|*Link*
+|`TechnicalError`|An unexpected error has occurred! We apologize any inconvenience. Please try again later.|https://github.com/m-m-m/util/blob/master/exception/src/main/java/net/sf/mmm/util/exception/api/TechnicalErrorUserException.java[TechnicalErrorUserException.java]
+|`ServiceInvoke`|«original message of the cause»|https://github.com/m-m-m/util/blob/master/exception/src/main/java/net/sf/mmm/util/exception/api/ServiceInvocationFailedException.java[ServiceInvocationFailedException.java]
+|
+|====
