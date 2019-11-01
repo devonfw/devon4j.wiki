@@ -3,7 +3,7 @@ toc::[]
 
 = Tools
 
-.Development Tools suggested for devon4j
+.Development Tools used for devon4j
 [options="header"]
 |=======================
 |*Topic*|*Detail*|*Suggested Tool*

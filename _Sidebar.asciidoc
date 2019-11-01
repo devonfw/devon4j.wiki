@@ -8,7 +8,7 @@
 * link:guide-batch-layer[Batch Layer]
 
 === Guides
-* link:guide-dependency-injection[Bean Dependency Injection]
+* link:guide-dependency-injection[Dependency Injection]
 * link:guide-configuration[Configuration]
 * link:guide-logging[Logging]
 * link:guide-exceptions[Exception Handling]
@@ -50,15 +50,6 @@
 * link:coding-conventions[Coding Conventions]
 * link:coding-tools[Development Tools]
 
-=== devonfw Development 
-* link:devonfw-ide-setup[Setup devonfw IDE]
-* link:devonfw-issue-work[Issue creation & resolution]
-* link:devonfw-code-contribution[Contribution of code]
-* link:devonfw-documentation[Contribution to documentation]
-
-=== devonfw Tutorial
+=== Tutorials
 * link:tutorial-newapp[Start a new application]
 * link:tutorial-sample[Sample application]
-
-=== For Core-Developers
-* link:devonfw-release[Release Process]
