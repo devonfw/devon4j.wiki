@@ -57,6 +57,7 @@ With devonfw we experienced the same for the codebase (what is inside `src/main/
 |  |  |  |  └──.link:guide-datatype[«Datatype»]
 |  |  |  └──.link:guide-transferobject#bo[«BusinessObject»]
 |  |  └──.impl[.«detail»]
+|  |     ├──.link:guide-configuration-mapping#mapping-advanced-configuration[«Aspect»ConfigProperties]
 |  |     ├──.link:guide-json#custom-mapping[«Datatype»JsonSerializer]
 |  |     └──.link:guide-json#custom-mapping[«Datatype»JsonDeserializer]
 |  ├──.link:guide-dataaccess-layer[dataaccess]
