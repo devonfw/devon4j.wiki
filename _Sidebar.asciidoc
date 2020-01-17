@@ -42,9 +42,8 @@
 * link:guide-apm[Application Performance Management]
 
 == Options
-* link:guide-hana[SAP Hana]
-* link:guide-oracle[Oracle]
 * link:guide-jee[JEE]
+* https://github.com/devonfw/devonfw-guide/blob/master/general/db/guide-database[Databases]
 
 === Coding 
 * link:coding-conventions[Coding Conventions]
@@ -52,4 +51,3 @@
 
 === Tutorials
 * link:tutorial-newapp[Start a new application]
-* link:tutorial-sample[Sample application]
