@@ -49,6 +49,7 @@
 === Coding 
 * link:coding-conventions[Coding Conventions]
 * link:coding-tools[Development Tools]
+* https://github.com/devonfw/.github/blob/master/CONTRIBUTING#contributing[Contributing to devonfw]
 
 === Tutorials
 * link:tutorial-newapp[Start a new application]
