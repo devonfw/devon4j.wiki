@@ -48,6 +48,7 @@
 
 === Coding 
 * link:coding-conventions[Coding Conventions]
+* link:guide-structure[Project Structure]
 * link:coding-tools[Development Tools]
 * https://github.com/devonfw/.github/blob/master/CONTRIBUTING#contributing[Contributing to devonfw]
 
