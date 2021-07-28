@@ -1,3 +1,7 @@
+== General
+
+== spring
+
 === link:architecture[Architecture Overview]
 
 === Layers
@@ -54,3 +58,9 @@
 
 === Tutorials
 * link:tutorial-newapp[Start a new application]
+
+== quarkus
+
+=== Guides
+* link:quarkus/guide-logging[Logging]
+* link:quarkus/guide-cors-support[CORS support]
