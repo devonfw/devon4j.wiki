@@ -83,6 +83,22 @@ include::guide-liquibase[leveloffset=+3]
 
 <<<<
 
+include::guide-xml[leveloffset=+3]
+
+<<<<
+
+include::guide-json[leveloffset=+3]
+
+<<<<
+
+include::guide-rest[leveloffset=+3]
+
+<<<<
+
+include::guide-soap[leveloffset=+3]
+
+<<<<
+
 include::guide-logging[leveloffset=+2]
 
 <<<<
@@ -141,9 +157,9 @@ include::guide-dataaccess-layer[leveloffset=+3]
 
 include::guide-batch-layer[leveloffset=+3]
 
-=== Guides
-
 <<<<
+
+=== Guides
 
 include::guide-configuration[leveloffset=+3]
 
@@ -188,22 +204,6 @@ include::guide-exceptions[leveloffset=+3]
 <<<<
 
 include::guide-i18n[leveloffset=+3]
-
-<<<<
-
-include::guide-xml[leveloffset=+3]
-
-<<<<
-
-include::guide-json[leveloffset=+3]
-
-<<<<
-
-include::guide-rest[leveloffset=+3]
-
-<<<<
-
-include::guide-soap[leveloffset=+3]
 
 <<<<
 
