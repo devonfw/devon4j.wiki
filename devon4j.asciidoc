@@ -115,11 +115,15 @@ include::guide-security[leveloffset=+2]
 
 <<<<
 
-include::guide-jdk[leveloffset=+3]
+include::guide-jdk[leveloffset=+2]
 
 <<<<
 
 include::guide-jee[leveloffset=+2]
+
+<<<<
+
+include::guide-validation[leveloffset=+2]
 
 <<<<
 
@@ -188,10 +192,6 @@ include::guide-jwt[leveloffset=+3]
 <<<<
 
 include::guide-csrf[leveloffset=+3]
-
-<<<<
-
-include::guide-validation[leveloffset=+3]
 
 <<<<
 
