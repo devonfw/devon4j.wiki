@@ -83,19 +83,19 @@ include::guide-liquibase[leveloffset=+3]
 
 <<<<
 
-include::guide-xml[leveloffset=+3]
+include::guide-rest[leveloffset=+2]
 
 <<<<
 
-include::guide-json[leveloffset=+3]
+include::guide-json[leveloffset=+2]
 
 <<<<
 
-include::guide-rest[leveloffset=+3]
+include::guide-xml[leveloffset=+2]
 
 <<<<
 
-include::guide-soap[leveloffset=+3]
+include::guide-soap[leveloffset=+2]
 
 <<<<
 
