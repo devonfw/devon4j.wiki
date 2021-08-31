@@ -56,25 +56,30 @@ we provide this architecture mapping:
 [subs=+macros]
 ----
 «root»
-└──.link:guide-component#business-component[«component»]
-   ├──.link:guide-domain-layer[domain]
-   |  ├──.link:guide-repository[repo]
-   |  |  ├──.link:guide-repository#repository[«BusinessObject»Repository]
-   |  |  ├──.link:guide-repository#fragment[«BusinessObject»Fragment]
-   |  |  └──.link:guide-repository#fragment[«BusinessObject»FragmentImpl]
-   |  ├──.link:guide-dao[dao] [alternative to repo]
-   |  |  ├──.link:guide-dao#data-access-object[«BusinessObject»Dao]
-   |  |  └──.link:guide-dao#data-access-object[«BusinessObject»DaoImpl]
-   |  └──.model
-   |     └──.link:guide-jpa#entity[«BusinessObject»Entity]
-   ├──.link:guide-logic-layer[logic]
-   |  ├──«BusinessObject»Validator
-   |  └──«BusinessObject»EventsEmitter
-   |  └──.link:guide-usecase[Uc«Operation»«BusinessObject»[Impl]]
-   └──.link:guide-service-layer[service]
-      ├──.link:guide-rest#jax-rs[«Component»RestService]
-      ├──.mapper
-      |  └──.«BusinessObject»Mapper
+├──.link:guide-component#business-component[«component»]
+|  ├──.link:guide-domain-layer[domain]
+|  |  ├──.link:guide-repository[repo]
+|  |  |  ├──.link:guide-repository#repository[«BusinessObject»Repository]
+|  |  |  ├──.link:guide-repository#fragment[«BusinessObject»Fragment]
+|  |  |  └──.link:guide-repository#fragment[«BusinessObject»FragmentImpl]
+|  |  ├──.link:guide-dao[dao] [alternative to repo]
+|  |  |  ├──.link:guide-dao#data-access-object[«BusinessObject»Dao]
+|  |  |  └──.link:guide-dao#data-access-object[«BusinessObject»DaoImpl]
+|  |  └──.model
+|  |     └──.link:guide-jpa#entity[«BusinessObject»Entity]
+|  ├──.link:guide-logic-layer[logic]
+|  |  ├──«BusinessObject»Validator
+|  |  └──«BusinessObject»EventsEmitter
+|   |  └──.link:guide-usecase[Uc«Operation»«BusinessObject»[Impl]]
+|  └──.link:guide-service-layer[service]
+|     └──.link:guide-service-versioning#jax-rs[v1]
+|        ├──.link:guide-rest#jax-rs[«Component»RestService]
+|        ├──.mapper
+|        |     └──.«BusinessObject»Mapper
+|        └──.model
+|           └──.«BusinessObject»Dto
+└──.link:guide-component#general-component[general]
+   └──.domain
       └──.model
-         └──.«BusinessObject»Dto
+         └──.ApplicationPersistenceEntity
 ----

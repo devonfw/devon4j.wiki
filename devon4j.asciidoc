@@ -39,6 +39,10 @@ include::architecture[leveloffset=+2]
 
 <<<<
 
+include::guide-configuration[leveloffset=+2]
+
+<<<<
+
 include::coding-conventions[leveloffset=+2]
 
 include::guide-structure[leveloffset=+2]
@@ -165,7 +169,7 @@ include::guide-batch-layer[leveloffset=+3]
 
 === Guides
 
-include::guide-configuration[leveloffset=+3]
+include::spring/guide-spring-configuration[leveloffset=+3]
 
 include::guide-configuration-mapping[leveloffset=+4]
 
@@ -272,5 +276,7 @@ include::guide-domain-layer[leveloffset=+2]
 <<<<
 
 === Guides
+
+include::quarkus/guide-quarkus-configuration[leveloffset=+3]
 
 include::quarkus/guide-cors-support[leveloffset=+3]
