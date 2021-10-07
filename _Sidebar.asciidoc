@@ -64,3 +64,4 @@
 === Guides
 * link:quarkus/guide-logging[Logging]
 * link:quarkus/guide-cors-support[CORS support]
+* link:quarkus/guide-native-image[Native image]

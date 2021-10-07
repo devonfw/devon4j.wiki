@@ -280,3 +280,6 @@ include::guide-domain-layer[leveloffset=+2]
 include::quarkus/guide-quarkus-configuration[leveloffset=+3]
 
 include::quarkus/guide-cors-support[leveloffset=+3]
+
+
+include::quarkus/guide-native-image[leveloffset=+3]
