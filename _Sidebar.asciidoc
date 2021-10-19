@@ -66,3 +66,4 @@
 * link:quarkus/guide-cors-support[CORS support]
 * link:quarkus/quarkus-template[Quarkus template]
 * link:quarkus/guide-native-image[Native image]
+* link:quarkus/getting-started-for-spring-developers[Getting started with Quarkus for Spring developers]

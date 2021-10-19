@@ -277,6 +277,7 @@ include::guide-domain-layer[leveloffset=+2]
 
 === Guides
 
+include::quarkus/getting-started-for-spring-developers[leveloffset=+3]
 include::quarkus/guide-quarkus-configuration[leveloffset=+3]
 include::quarkus/guide-cors-support[leveloffset=+3]
 include::quarkus/quarkus-template[leveloffset=+3]
