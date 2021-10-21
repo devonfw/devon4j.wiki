@@ -183,10 +183,6 @@ include::guide-access-control[leveloffset=+3]
 
 <<<<
 
-include::guide-access-control-schema[leveloffset=+3]
-
-<<<<
-
 include::guide-data-permission[leveloffset=+4]
 
 <<<<
