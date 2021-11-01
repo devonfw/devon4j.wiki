@@ -131,6 +131,13 @@ include::guide-validation[leveloffset=+2]
 
 <<<<
 
+include::guide-beanmapping[leveloffset=+2]
+
+
+include::guide-lombok[leveloffset=+2]
+
+<<<<
+
 include::spring[leveloffset=+1]
 
 include::guide-component[leveloffset=+2]
@@ -138,6 +145,7 @@ include::guide-component[leveloffset=+2]
 include::guide-structure-classic[leveloffset=+2]
 
 <<<<
+
 
 === Layers
 
@@ -217,9 +225,10 @@ include::guide-testing[leveloffset=+3]
 
 include::guide-transferobject[leveloffset=+3]
 
+
 <<<<
 
-include::guide-beanmapping[leveloffset=+3]
+include::spring/guide-beanmapping-spring[leveloffset=+3]
 
 <<<<
 
@@ -257,6 +266,7 @@ include::guide-jms[leveloffset=+3]
 
 include::guide-text-search[leveloffset=+3]
 
+
 === Tutorials
 
 include::tutorial-newapp[leveloffset=+3]
@@ -278,3 +288,4 @@ include::quarkus/guide-quarkus-configuration[leveloffset=+3]
 include::quarkus/guide-cors-support[leveloffset=+3]
 include::quarkus/quarkus-template[leveloffset=+3]
 include::quarkus/guide-native-image[leveloffset=+3]
+include::quarkus/guide-beanmapping-quarkus[leveloffset=+3]
