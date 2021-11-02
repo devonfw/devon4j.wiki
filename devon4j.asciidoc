@@ -119,6 +119,10 @@ include::guide-security[leveloffset=+2]
 
 <<<<
 
+include::guide-cors-support[leveloffset=+2]
+
+<<<<
+
 include::guide-jdk[leveloffset=+2]
 
 <<<<
@@ -236,7 +240,7 @@ include::guide-datatype[leveloffset=+3]
 
 <<<<
 
-include::guide-cors-support[leveloffset=+3]
+include::spring/guide-cors-spring[leveloffset=+3]
 
 <<<<
 
@@ -285,7 +289,6 @@ include::guide-domain-layer[leveloffset=+2]
 
 include::quarkus/getting-started-for-spring-developers[leveloffset=+3]
 include::quarkus/guide-quarkus-configuration[leveloffset=+3]
-include::quarkus/guide-cors-support[leveloffset=+3]
 include::quarkus/quarkus-template[leveloffset=+3]
 include::quarkus/guide-native-image[leveloffset=+3]
 include::quarkus/guide-beanmapping-quarkus[leveloffset=+3]
