@@ -276,6 +276,7 @@ include::guide-text-search[leveloffset=+3]
 include::tutorial-newapp[leveloffset=+3]
 
 <<<<
+include::quarkus/getting-started-quarkus[leveloffset=+1]
 
 include::quarkus[leveloffset=+1]
 
