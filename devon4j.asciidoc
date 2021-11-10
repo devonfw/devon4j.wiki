@@ -142,6 +142,10 @@ include::guide-lombok[leveloffset=+2]
 
 <<<<
 
+include::guide-openapi[leveloffset=+2]
+
+<<<<
+
 include::spring[leveloffset=+1]
 
 include::guide-component[leveloffset=+2]
