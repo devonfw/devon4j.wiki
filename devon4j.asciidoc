@@ -284,6 +284,8 @@ include::quarkus/getting-started-quarkus[leveloffset=+1]
 
 include::quarkus[leveloffset=+1]
 
+include::quarkus/getting-started-quarkus[leveloffset=+2]
+
 include::guide-structure-modern[leveloffset=+2]
 
 include::guide-domain-layer[leveloffset=+2]
