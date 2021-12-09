@@ -77,11 +77,11 @@ we provide this architecture mapping:
 |  |  |  ├──.link:guide-repository[repo]
 |  |  |  |  └──.link:guide-repository#repository[«BusinessObject»Repository] (core)
 |  |  |  ├──.link:guide-dao[dao] (core) [alternative to repo]
-|  |  |  |  └──.link:guide-dao#data-access-object[«BusinessObject»Dao] (core) [alternative to Repository]
+|  |  |  |  └──.link:guide-dao[«BusinessObject»Dao] (core) [alternative to Repository]
 |  |  |  └──.link:guide-jpa#entity[«BusinessObject»Entity] (core)
 |  |  └──.impl[.«detail»]
 |  |     ├──.link:guide-dao[dao] (core) [alternative to repo]
-|  |     |  └──.link:guide-dao#data-access-object[«BusinessObject»DaoImpl] (core) [alternative to Repository]
+|  |     |  └──.link:guide-dao[«BusinessObject»DaoImpl] (core) [alternative to Repository]
 |  |     └──.link:guide-jpa#entities-and-datatypes[«Datatype»AttributeConverter] (core)
 |  ├──.link:guide-logic-layer[logic]
 |  |  ├──.api
