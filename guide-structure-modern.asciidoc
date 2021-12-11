@@ -71,7 +71,7 @@ we provide this architecture mapping:
 |  |  ├──«BusinessObject»Validator
 |  |  └──«BusinessObject»EventsEmitter
 |   |  └──.link:guide-usecase[Uc«Operation»«BusinessObject»[Impl]]
-|  └──.link:guide-service-layer[service]
+|  └──.link:guide-service-layer[rest]
 |     └──.link:guide-service-versioning#jax-rs[v1]
 |        ├──.link:guide-rest#jax-rs[«Component»RestService]
 |        ├──.mapper
