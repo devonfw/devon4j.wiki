@@ -32,6 +32,7 @@
 * link:guide-security[Security]
 * link:guide-access-control[Access Control]
 * link:guide-testing[Testing]
+* link:guide-for-testing-spring[Spring Testing Guide]
 * link:guide-transactions[Transaction Handling]
 * link:guide-aop[AOP]
 * link:guide-jpa[JPA]
@@ -68,6 +69,7 @@
 
 === Guides
 * link:quarkus/guide-cors-support[CORS support]
+* link:quarkus/guide-quarkus-testing[Quarkus Testing Guide]
 * link:quarkus/quarkus-template[Quarkus template]
 * link:quarkus/guide-native-image[Native image]
 * link:quarkus/guide-beanmapping-quarkus[Bean-Mapping with Quarkus]
