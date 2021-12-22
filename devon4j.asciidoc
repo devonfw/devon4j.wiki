@@ -295,6 +295,7 @@ include::guide-domain-layer[leveloffset=+2]
 
 include::quarkus/getting-started-for-spring-developers[leveloffset=+3]
 include::quarkus/guide-quarkus-configuration[leveloffset=+3]
+include::Spring-native-vs-Quarkus[leveloffset=+3]
 include::quarkus/quarkus-template[leveloffset=+3]
 include::quarkus/guide-native-image[leveloffset=+3]
 include::quarkus/guide-beanmapping-quarkus[leveloffset=+3]
