@@ -31,274 +31,274 @@ If you're trying to decide which of the two frameworks to use, have a look at li
 You can also read the latest version of this documentation online at the following sources:
 
 * https://github.com/devonfw/devon4j/wiki[devon4j on github wiki]
-* https://devonfw.com/website/pages/docs/devon4j.html[devon4j on devonfw.com].
+* https://devonfw.com/website/pages/docs/devon4j.asciidoc.html[devon4j on devonfw.com].
 * https://repository.sonatype.org/service/local/artifact/maven/redirect?r=central-proxy&g=com.devonfw.java.doc&a=devon4j-doc&v=LATEST&p=pdf[devon4j as PDF on maven-central]
 
 == General
 Here you will find documentation and code-patterns for developing with Java in general, independent of the framework you choose.
 
-include::architecture[leveloffset=+2]
+include::architecture.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-configuration[leveloffset=+2]
+include::guide-configuration.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::coding-conventions[leveloffset=+2]
+include::coding-conventions.asciidoc[leveloffset=+2]
 
-include::guide-structure[leveloffset=+2]
+include::guide-structure.asciidoc[leveloffset=+2]
 
-include::guide-dependency-injection[leveloffset=+2]
+include::guide-dependency-injection.asciidoc[leveloffset=+2]
 
-include::guide-blob-support[leveloffset=+2]
-
-<<<<
-
-include::guide-common[leveloffset=+2]
+include::guide-blob-support.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-jpa[leveloffset=+2]
-
-include::guide-jpa-query[leveloffset=+3]
-
-include::guide-repository[leveloffset=+3]
-
-include::guide-dao[leveloffset=+3]
-
-include::guide-jpa-performance[leveloffset=+3]
-
-include::guide-jpa-idref[leveloffset=+3]
+include::guide-common.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-transactions[leveloffset=+3]
+include::guide-jpa.asciidoc[leveloffset=+2]
+
+include::guide-jpa-query.asciidoc[leveloffset=+3]
+
+include::guide-repository.asciidoc[leveloffset=+3]
+
+include::guide-dao.asciidoc[leveloffset=+3]
+
+include::guide-jpa-performance.asciidoc[leveloffset=+3]
+
+include::guide-jpa-idref.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-sql[leveloffset=+2]
+include::guide-transactions.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-database-migration[leveloffset=+2]
-
-include::guide-flyway[leveloffset=+3]
-
-include::guide-liquibase[leveloffset=+3]
+include::guide-sql.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-rest[leveloffset=+2]
+include::guide-database-migration.asciidoc[leveloffset=+2]
+
+include::guide-flyway.asciidoc[leveloffset=+3]
+
+include::guide-liquibase.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-json[leveloffset=+2]
+include::guide-rest.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-xml[leveloffset=+2]
+include::guide-json.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-soap[leveloffset=+2]
+include::guide-xml.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-logging[leveloffset=+2]
+include::guide-soap.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-monitoring[leveloffset=+2]
-
-include::guide-log-monitoring[leveloffset=+2]
-
-include::guide-apm[leveloffset=+2]
+include::guide-logging.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-security[leveloffset=+2]
+include::guide-monitoring.asciidoc[leveloffset=+2]
+
+include::guide-log-monitoring.asciidoc[leveloffset=+2]
+
+include::guide-apm.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-cors-support[leveloffset=+2]
+include::guide-security.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-jdk[leveloffset=+2]
+include::guide-cors-support.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-jee[leveloffset=+2]
+include::guide-jdk.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-validation[leveloffset=+2]
+include::guide-jee.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-beanmapping[leveloffset=+2]
-
-
-include::guide-lombok[leveloffset=+2]
+include::guide-validation.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::guide-openapi[leveloffset=+2]
+include::guide-beanmapping.asciidoc[leveloffset=+2]
+
+
+include::guide-lombok.asciidoc[leveloffset=+2]
 
 <<<<
 
-include::spring[leveloffset=+1]
+include::guide-openapi.asciidoc[leveloffset=+2]
 
-include::guide-component[leveloffset=+2]
+<<<<
 
-include::guide-structure-classic[leveloffset=+2]
+include::spring.asciidoc[leveloffset=+1]
+
+include::guide-component.asciidoc[leveloffset=+2]
+
+include::guide-structure-classic.asciidoc[leveloffset=+2]
 
 <<<<
 
 
 === Layers
 
-include::guide-client-layer[leveloffset=+3]
+include::guide-client-layer.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-service-layer[leveloffset=+3]
+include::guide-service-layer.asciidoc[leveloffset=+3]
 
-include::guide-service-versioning[leveloffset=+3]
-
-<<<<
-
-include::guide-logic-layer[leveloffset=+3]
-
-include::guide-component-facade[leveloffset=+4]
-
-include::guide-usecase[leveloffset=+4]
+include::guide-service-versioning.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-dataaccess-layer[leveloffset=+3]
+include::guide-logic-layer.asciidoc[leveloffset=+3]
+
+include::guide-component-facade.asciidoc[leveloffset=+4]
+
+include::guide-usecase.asciidoc[leveloffset=+4]
 
 <<<<
 
-include::guide-batch-layer[leveloffset=+3]
+include::guide-dataaccess-layer.asciidoc[leveloffset=+3]
+
+<<<<
+
+include::guide-batch-layer.asciidoc[leveloffset=+3]
 
 <<<<
 
 === Guides
 
-include::spring/guide-spring-configuration[leveloffset=+3]
+include::spring/guide-spring-configuration.asciidoc[leveloffset=+3]
 
-include::guide-configuration-mapping[leveloffset=+4]
-
-<<<<
-
-include::guide-auditing[leveloffset=+3]
+include::guide-configuration-mapping.asciidoc[leveloffset=+4]
 
 <<<<
 
-include::guide-access-control[leveloffset=+3]
+include::guide-auditing.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-data-permission[leveloffset=+4]
+include::guide-access-control.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-jwt[leveloffset=+3]
+include::guide-data-permission.asciidoc[leveloffset=+4]
 
 <<<<
 
-include::guide-csrf[leveloffset=+3]
+include::guide-jwt.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-aop[leveloffset=+3]
+include::guide-csrf.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-exceptions[leveloffset=+3]
+include::guide-aop.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-i18n[leveloffset=+3]
+include::guide-exceptions.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-service-client[leveloffset=+3]
+include::guide-i18n.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-testing[leveloffset=+3]
+include::guide-service-client.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-transferobject[leveloffset=+3]
+include::guide-testing.asciidoc[leveloffset=+3]
+
+<<<<
+
+include::guide-transferobject.asciidoc[leveloffset=+3]
 
 
 <<<<
 
-include::spring/guide-beanmapping-spring[leveloffset=+3]
+include::spring/guide-beanmapping-spring.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-datatype[leveloffset=+3]
+include::guide-datatype.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::spring/guide-cors-spring[leveloffset=+3]
+include::spring/guide-cors-spring.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-microservice[leveloffset=+3]
+include::guide-microservice.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-caching[leveloffset=+3]
+include::guide-caching.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-feature-toggle[leveloffset=+3]
+include::guide-feature-toggle.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-accessibility[leveloffset=+3]
+include::guide-accessibility.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-kafka[leveloffset=+3]
+include::guide-kafka.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-jms[leveloffset=+3]
+include::guide-jms.asciidoc[leveloffset=+3]
 
 <<<<
 
-include::guide-text-search[leveloffset=+3]
+include::guide-text-search.asciidoc[leveloffset=+3]
 
 
 === Tutorials
 
-include::tutorial-newapp[leveloffset=+3]
+include::tutorial-newapp.asciidoc[leveloffset=+3]
 
-include::quarkus[leveloffset=+1]
+include::quarkus.asciidoc[leveloffset=+1]
 
-include::quarkus/getting-started-quarkus[leveloffset=+2]
+include::quarkus/getting-started-quarkus.asciidoc[leveloffset=+2]
 
-include::guide-migration-spring-quarkus[leveloffset=+2]
+include::guide-migration-spring-quarkus.asciidoc[leveloffset=+2]
 
-include::Spring-native-vs-Quarkus[leveloffset=+2]
+include::Spring-native-vs-Quarkus.asciidoc[leveloffset=+2]
 
-include::guide-structure-modern[leveloffset=+2]
+include::guide-structure-modern.asciidoc[leveloffset=+2]
 
-include::guide-domain-layer[leveloffset=+2]
+include::guide-domain-layer.asciidoc[leveloffset=+2]
 
 <<<<
 
 === Guides
 
-include::quarkus/getting-started-for-spring-developers[leveloffset=+3]
-include::quarkus/guide-quarkus-configuration[leveloffset=+3]
-include::quarkus/quarkus-template[leveloffset=+3]
-include::quarkus/guide-native-image[leveloffset=+3]
-include::quarkus/guide-beanmapping-quarkus[leveloffset=+3]
+include::quarkus/getting-started-for-spring-developers.asciidoc[leveloffset=+3]
+include::quarkus/guide-quarkus-configuration.asciidoc[leveloffset=+3]
+include::quarkus/quarkus-template.asciidoc[leveloffset=+3]
+include::quarkus/guide-native-image.asciidoc[leveloffset=+3]
+include::quarkus/guide-beanmapping-quarkus.asciidoc[leveloffset=+3]
