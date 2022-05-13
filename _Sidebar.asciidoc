@@ -1,6 +1,7 @@
 == General
 * link:guide-beanmapping[Bean-Mapping]
 * link:guide-lombok[]
+* link:12-factor-app-devon4j[12-factor-app-devon4j]
 
 == spring
 
