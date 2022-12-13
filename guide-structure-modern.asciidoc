@@ -43,7 +43,7 @@ For the modern project structure, the layers are defined by the following table:
 |=============================================
 |*Layer* | *«layer»* | *Description*
 |link:guide-service-layer[service]|`service`|The service layer exposing functionality via its remote API. Typical protocol is link:guide-rest[REST]. May also be any other protocol you are using such as https://grpc.io/[gRPC].
-|link:guide-domain-layer[domain]|`domain`|The domain with the data-model and DB access. Use sub-package (in `«detail»`) `repository` for link:guide-repository[repository] and `dao` for link:guide-dao[DAOs]. Also we recommend to put link:guide-jpa#entity[entities] in `model` sub-package.
+|link:guide-dataaccess-layer[dataaccess]|`dataaccess`|The data-access with the entities and DB access. Use sub-package (in `«detail»`) `repository` for link:guide-repository[repository] and `dao` for link:guide-dao[DAOs]. Also we recommend to put link:guide-jpa#entity[entities] in `model` sub-package.
 |link:guide-logic-layer[logic]|`logic`|The logic layer with the functionallity providing the business value.
 |link:guide-common[common]|`common`|cross-cutting code not assigned to a technical layer.
 |=============================================
@@ -57,7 +57,7 @@ we provide this architecture mapping:
 ----
 «root»
 ├──.link:guide-component#business-component[«component»]
-|  ├──.link:guide-domain-layer[domain]
+|  ├──.link:guide-dataaccess-layer[dataaccess]
 |  |  ├──.link:guide-repository[repo]
 |  |  |  ├──.link:guide-repository#repository[«BusinessObject»Repository]
 |  |  |  ├──.link:guide-repository#fragment[«BusinessObject»Fragment]
@@ -79,7 +79,7 @@ we provide this architecture mapping:
 |        └──.model
 |           └──.«BusinessObject»Dto
 └──.link:guide-component#general-component[general]
-   └──.domain
+   └──.dataaccess
       └──.model
          └──.ApplicationPersistenceEntity
 ----
